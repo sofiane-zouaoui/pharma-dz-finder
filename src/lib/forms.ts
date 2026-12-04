@@ -95,6 +95,7 @@ const FAMILIES: Array<[RegExp, string, Route[]?]> = [
   [/pommade\w* (ophtalm|opht)/, 'pommade ophtalmique'],
   [/gel\w* (ophtalm|opht)/, 'gel ophtalmique'],
   [/collyre|colly/, 'collyre'],
+  [/implant/, 'implant'],
   [/lyoph|(poudre|pdre).*(inj|perf)|(inj|perf).*(poudre|pdre)|solvant|solv/, 'poudre injectable'],
   [/emulsion.*(perf|inj)|(perf|inj).*emulsion/, 'emulsion injectable'],
   [/susp\w*.*inj|inj.*susp\w*/, 'suspension injectable'],

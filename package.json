@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "data:update": "node scripts/update-data.mjs",
-    "clinical:validate": "node scripts/validate-clinical.mjs"
+    "clinical:validate": "node scripts/validate-clinical.mjs && node scripts/validate-images.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/ara": "^1.0.0",

@@ -1,39 +1,49 @@
 import type { Med } from './types';
+import { norm } from './normalize';
 
 /**
- * COUCHE CLINIQUE VÉRIFIÉE.
- * La nomenclature algérienne ne contient aucune donnée clinique. Les informations affichées dans les sections
- * « Type », « À quoi sert ? », « Quand / repas / comment le prendre ? », « Précautions » proviennent EXCLUSIVEMENT
- * de public/data/clinical.json. Une entrée n'est affichée que si TOUS ses critères de correspondance valent pour la
- * présentation exacte (DCI, dosage, famille de forme, voie, libération). Sinon : message « non vérifié ».
- * Voir docs/CLINICAL_DATA.md pour le format et la procédure de vérification.
+ * COUCHE CLINIQUE À CORRESPONDANCE STRICTE.
+ * La nomenclature algérienne ne contient aucune donnée clinique. Les informations affichées proviennent
+ * EXCLUSIVEMENT de public/data/clinical.json : chaque entrée cite un document officiel (RCP/notice) et n'est montrée que si
+ * DCI + dosage + forme + voie + libération du produit algérien sont tous compatibles avec le produit de référence.
+ *
+ *  - level "exact"      : le document est celui du produit algérien lui-même (notice du fabricant). Réservé.
+ *  - level "compatible" : document d'un produit de référence étranger, même substance, même dosage, même forme, même voie, même libération.
  */
 export interface ClinicalSource {
-  label: string; // ex. « BDPM — RCP »
+  label: string;
   url: string;
   docType: 'RCP' | 'notice' | 'label' | 'autre';
   retrievedOn: string; // AAAA-MM-JJ
 }
 
+export interface ClinicalText {
+  type?: string; // classe pharmacologique
+  indications?: string;
+  timing?: string; // quand le prendre — uniquement si établi dans la source
+  meals?: string; // rapport aux repas — uniquement si établi dans la source
+  how?: string; // mode d'administration
+  contraindications?: string[];
+  precautions?: string[];
+}
+
 export interface ClinicalEntry {
   id: string;
+  level: 'exact' | 'compatible';
   match: {
-    dciSlug: string;
-    dosages: string[]; // dosages canoniques admis (voir canonDosage), "*" = tous (à éviter)
-    families: string[];
+    dciSlugs: string[];
+    dosages: string[]; // dosages canoniques (voir canonDosage)
+    forms: string[]; // libellés de forme de la nomenclature acceptés (comparés après normalisation)
     routes: string[];
     releases: string[];
   };
-  typeFr?: string;
-  typeAr?: string;
-  indicationsAr?: string;
-  timingAr?: string; // quand le prendre — uniquement si établi dans la source
-  mealsAr?: string; // rapport aux repas — uniquement si établi dans la source
-  howAr?: string;
-  precautionsAr?: string[];
+  reference: { product: string; holder: string; country: string; cis?: string; documentDate: string; note?: string };
+  fr: ClinicalText;
+  ar: ClinicalText;
   sources: ClinicalSource[];
-  verifiedBy: string;
-  verifiedOn: string;
+  preparedBy: string; // qui a extrait/traduit
+  preparedOn: string;
+  reviewedBy?: string; // pharmacien relecteur (facultatif)
 }
 
 export interface ClinicalStore {
@@ -45,9 +55,9 @@ export function matchClinical(store: ClinicalStore | null, med: Med): ClinicalEn
   if (!store) return null;
   for (const e of store.entries) {
     const m = e.match;
-    if (m.dciSlug !== med.k) continue;
+    if (!m.dciSlugs.includes(med.k)) continue;
     if (!m.dosages.includes(med.dose)) continue;
-    if (!m.families.includes(med.family)) continue;
+    if (!m.forms.some((f) => norm(f) === med.nf)) continue;
     if (!m.routes.includes(med.route)) continue;
     if (!m.releases.includes(med.release)) continue;
     if (!e.sources?.length) continue; // jamais d'information sans source
@@ -56,12 +66,10 @@ export function matchClinical(store: ClinicalStore | null, med: Med): ClinicalEn
   return null;
 }
 
-export async function loadClinical(base = import.meta.env.BASE_URL): Promise<ClinicalStore | null> {
-  try {
-    const res = await fetch(`${base}data/clinical.json`);
-    if (!res.ok) return null;
-    return (await res.json()) as ClinicalStore;
-  } catch {
-    return null;
-  }
+let cached: Promise<ClinicalStore | null> | null = null;
+export function loadClinical(base = import.meta.env.BASE_URL): Promise<ClinicalStore | null> {
+  cached ??= fetch(`${base}data/clinical.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<ClinicalStore>) : null))
+    .catch(() => null);
+  return cached;
 }

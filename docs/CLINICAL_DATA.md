@@ -1,36 +1,35 @@
-# Couche clinique vérifiée (`public/data/clinical.json`)
+# Couche clinique (`public/data/clinical.json`, version 2)
 
-**État actuel : vide (0 entrée).** C'est volontaire : aucune information clinique n'a pu être vérifiée dans une référence
-pour une présentation algérienne exacte. Les fiches affichent donc « non vérifié pour cette formulation exacte » plutôt
-que d'inventer une indication, un horaire ou un rapport aux repas.
+Chaque entrée associe **un document officiel** (RCP/notice) à **toutes les présentations de la nomenclature compatibles** :
 
-## Format d'une entrée
-```json
-{
-  "id": "dci-dosage-forme",
-  "match": {
-    "dciSlug": "slug-de-la-nomenclature",
-    "dosages": ["m:500000"],
-    "families": ["comprime"],
-    "routes": ["oral"],
-    "releases": ["STD"]
-  },
-  "typeFr": "…", "typeAr": "…",
-  "indicationsAr": "…", "timingAr": "…", "mealsAr": "…", "howAr": "…",
-  "precautionsAr": ["…"],
-  "sources": [{ "label": "BDPM — RCP …", "url": "https://…", "docType": "RCP", "retrievedOn": "2026-11-30" }],
-  "verifiedBy": "Nom du pharmacien", "verifiedOn": "2026-11-30"
-}
-```
-- `dosages` : valeurs **canoniques** (voir `src/lib/dosage.ts` ; 500 mg → `m:500000`, `10MG/ML` → `m:10000/ml`).
-  Les valeurs `family`, `route`, `release` d'un produit sont visibles dans l'application (« Voie / Libération déduites ») et dans `src/lib/forms.ts`.
-- Une entrée ne s'affiche que si **DCI + dosage + famille + voie + libération** correspondent tous au produit ouvert.
-- Un champ absent (`timingAr`, `mealsAr`…) affiche « aucun élément précis établi dans la référence disponible ».
-- Le texte arabe doit être une traduction/simplification fidèle du RCP/notice cité, pas une recommandation nouvelle.
-- `npm run clinical:validate` refuse toute entrée sans source, sans vérificateur, ou avec un dosage joker.
+| Critère | Champ | Règle |
+|---|---|---|
+| Substance | `match.dciSlugs` | slug(s) de DCI de la nomenclature |
+| Dosage | `match.dosages` | valeurs canoniques (`500MG` → `m:500000`, `3,6MG` → `m:3600`) |
+| Forme | `match.forms` | libellés exacts de la nomenclature (ex. `COMPRIME PELLICULE` ≠ `COMPRIME ENROBE`) |
+| Voie | `match.routes` | `oral`, `parenteral`… (déduite, visible sur la fiche) |
+| Libération | `match.releases` | `STD`, `LP`, `LM`, `GR`… |
 
-## Conditions d'usage des sources (à vérifier avant d'ajouter du contenu)
-- **BDPM** (France) : données ouvertes, mais lire les conditions de réutilisation sur le site avant tout import automatisé.
-- **VIDAL** : contenu protégé ; lien sortant uniquement sauf licence.
-- **DailyMed** (NLM) : étiquetage américain, produits potentiellement différents des produits algériens.
-Une correspondance sur le seul nom commercial ou la seule DCI est **insuffisante** (cf. cahier des charges).
+Si **un seul** critère diffère, la fiche garde l'avertissement « non vérifié ». Une entrée sans source https n'est jamais affichée.
+
+- `level: "compatible"` = RCP d'un produit de référence (même substance/dosage/forme/voie/libération), **pas** la notice du produit algérien.
+  `"exact"` est réservé à la notice du produit algérien lui-même.
+- `reference` : produit, titulaire, pays, date du document, note éventuelle (ex. « RCP ancien »).
+- `fr` / `ar` : mêmes champs dans les deux langues (`type`, `indications`, `timing`, `meals`, `how`, `contraindications`, `precautions`).
+  Omettre un champ non établi par le document : la fiche affiche « aucun élément précis établi dans la référence disponible ».
+- `preparedBy` indique qui a extrait/traduit ; `reviewedBy` (facultatif) le pharmacien relecteur. **Les 4 entrées livrées sont extraites et
+  traduites par IA depuis les RCP cités et n'ont pas été relues par un pharmacien.**
+
+## Entrées livrées (RCP consultés le 2026-12-04, BDPM, licence Etalab 2.0)
+| Entrée | Référence | Produits algériens couverts |
+|---|---|---|
+| `ciprofloxacine-500-cp-pellicule` | CIPROFLOXACINE EG 500 mg cp pelliculé (CIS 61378274) | 10 produits (comprimé pelliculé / pelliculé sécable) — OZAFLOX (comprimé *enrobé*) exclu |
+| `trimetazidine-35-cp-lm` | VASTAREL 35 mg (CIS 62611660) | VASTAREL et autres trimétazidine 35 mg LM |
+| `gosereline-3-6-implant` | ZOLADEX 3,6 mg (CIS 67037162) | ZOLADEX 3,6 mg uniquement (10,8 mg non couvert) |
+| `diosmine-300-comprime` | MEDIVEINE 300 mg cp (CIS 66849292, RCP 2012) | diosmine 300 mg « comprimé » (pas les pelliculés) |
+
+## Ajouter une molécule
+1. Dans la nomenclature, relever DCI/slug, dosage, forme, voie, libération (fiche → « déduites »).
+2. Trouver sur la BDPM (<https://base-donnees-publique.medicaments.gouv.fr/>) un RCP **de même substance, dosage, forme, voie et libération**.
+3. Rédiger FR + AR fidèlement (sans ajout), renseigner source + date, puis `npm run clinical:validate` et `npm test`.
+Le moment de prise, le rapport aux repas et le mode d'emploi ne sont renseignés que s'ils figurent dans le document.

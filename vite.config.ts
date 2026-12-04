@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // GitHub Pages sert le dépôt sous /<nom-du-dépôt>/ ; surcharge possible : VITE_BASE=/ npm run build
-const base = process.env.VITE_BASE ?? '/';
+const base = process.env.VITE_BASE ?? '/pharma-dz-finder/';
 
 export default defineConfig({
   base,
@@ -40,6 +40,16 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
+            // Photos produit (locales ou https) : chargées à la demande puis mises en cache.
+            urlPattern: ({ request, url }) => request.destination === 'image' && !url.pathname.startsWith(`${base}icons/`),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pharmadz-images',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 90 },
+            },
+          },
+          {
             // Moteur OCR + langues (≈ 5–12 Mo) : mis en cache à la première utilisation du Scanner Capture.
             urlPattern: ({ url }) => url.pathname.startsWith(`${base}ocr/`),
             handler: 'CacheFirst',
@@ -55,5 +65,5 @@ export default defineConfig({
     }),
   ],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  test: { include: ['src/**/*.test.ts'], testTimeout: 60_000 },
+  test: { include: ['src/**/*.test.{ts,tsx}'], testTimeout: 60_000 },
 });
