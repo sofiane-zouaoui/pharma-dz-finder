@@ -37,16 +37,6 @@ npm run dev            # http://localhost:5173/pharma-dz-finder/
 npm test               # 23 tests (recherche, formes, regroupement, OCR de bout en bout)
 npm run build && npm run preview
 ```
-## Déploiement GitHub Pages
-```bash
-git init && git add . && git commit -m "PharmaDZ Finder"
-git branch -M main
-git remote add origin https://github.com/<vous>/pharma-dz-finder.git
-git push -u origin main
-```
-Puis sur GitHub : **Settings → Pages → Source : GitHub Actions**. Le workflow `.github/workflows/deploy.yml` teste, construit et publie
-sur `https://<vous>.github.io/pharma-dz-finder/`. (Autre nom de dépôt : changer `VITE_BASE` dans le workflow et `base` dans `vite.config.ts`.)
-Le workflow `update-data.yml` (manuel + mensuel) ré-importe la nomenclature.
 
 ## Installation (PWA)
 Chrome/Edge (Windows) : icône « Installer » dans la barre d'adresse. Android/Chrome : menu ⋮ → « Installer l'application ».
