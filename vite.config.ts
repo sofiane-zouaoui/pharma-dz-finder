@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // GitHub Pages sert le dépôt sous /<nom-du-dépôt>/ ; surcharge possible : VITE_BASE=/ npm run build
-const base = process.env.VITE_BASE ?? '/pharma-dz-finder/';
+const base = process.env.VITE_BASE ?? '/';
 
 export default defineConfig({
   base,
