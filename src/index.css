@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0c1011;
+  --color-surface: #131819;
+  --color-surface2: #1a2123;
+  --color-line: #263033;
+  --color-ink: #e7eced;
+  --color-mute: #8a9a9d;
+  --color-accent: #2dd4bf;
+  --color-accent-dim: #14b8a6;
+  --color-warn: #f2b84b;
+  --color-bad: #ef6f7a;
+  --color-good: #4ade80;
+  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Segoe UI Arabic',
+    'Noto Naskh Arabic', sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-bg);
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+.ar {
+  direction: rtl;
+  text-align: right;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+.fade-in {
+  animation: fade 0.18s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
