@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildIndex } from './data';
-import { matchClinical, type ClinicalStore } from './clinical';
+import { matchClinical, recordsToStore, type ClinicalDb, type ClinicalStore } from './clinical';
 import { matchImage, type ImageStore } from './images';
 import type { RawMed } from './types';
 
 const index = buildIndex(JSON.parse(readFileSync('public/data/meds.json', 'utf8')) as RawMed[]);
-const store = JSON.parse(readFileSync('public/data/clinical.json', 'utf8')) as ClinicalStore;
+const store = recordsToStore(JSON.parse(readFileSync('public/data/clinical-db.json', 'utf8')) as ClinicalDb) as ClinicalStore;
 const images = JSON.parse(readFileSync('public/data/images.json', 'utf8')) as ImageStore;
 const byBrand = (b: string) => index.meds.filter((m) => m.b === b);
 const idOf = (m: { i: string }) => matchClinical(store, m as never)?.id ?? null;
@@ -32,7 +32,7 @@ describe('CIPRO 500 mg comprimé pelliculé', () => {
 
 describe('VASTAREL 35 mg', () => {
   it('apparié (LM, 35 mg, oral)', () => {
-    const v = byBrand('VASTAREL')[0];
+    const v = index.meds.find((m) => m.b === 'VASTAREL' && m.dose === 'm:35000')!;
     expect(idOf(v)).toBe('trimetazidine-35-cp-lm');
     const e = matchClinical(store, v)!;
     expect(e.fr.timing).toMatch(/matin et une fois le soir/);
@@ -55,7 +55,7 @@ describe('ZOLADEX', () => {
 
 describe('DIOSMINE 300 mg', () => {
   it('comprimé nu apparié ; comprimé pelliculé non apparié', () => {
-    const dio = byBrand('DIO')[0];
+    const dio = index.meds.find((m) => m.b === 'DIO' && m.dose === 'm:300000' && /^COMPRIMES?$/.test(m.f ?? ''))!;
     const lam = byBrand('LAMOVEN')[0];
     const dioveine = byBrand('DIOVEINE')[0];
     expect(idOf(dio)).toBe('diosmine-300-comprime');
@@ -77,7 +77,7 @@ describe('garde-fous', () => {
   });
   it('aucune photo livrée sans vérification ; une photo n’est acceptée que pour le produit exact', () => {
     expect(images.entries).toHaveLength(0);
-    const v = byBrand('VASTAREL')[0];
+    const v = index.meds.find((m) => m.b === 'VASTAREL' && m.dose === 'm:35000')!;
     const ok: ImageStore = {
       version: 1,
       entries: [{ medId: v.i, src: 'images/test.webp', verifiedFor: { brand: 'VASTAREL', dosage: '35MG', form: v.f! }, source: { label: 't', url: 'https://x.y' }, verifiedBy: 't', verifiedOn: '2026-01-01' }],

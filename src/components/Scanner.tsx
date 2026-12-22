@@ -7,6 +7,7 @@ import type { useScanner } from '../hooks/useScanner';
 import { Fiche } from './Fiche';
 import { MedRow } from './MedRow';
 import { SearchBox } from './SearchBox';
+import { useT } from '../i18n';
 
 type Scanner = ReturnType<typeof useScanner>;
 
@@ -19,6 +20,7 @@ const STATUS_UI: Record<Extracted['status'], { label: string; cls: string }> = {
 };
 
 function Entry({ x, index, sc }: { x: Extracted; index: Index; sc: Scanner }) {
+  const t = useT();
   const [manual, setManual] = useState(false);
   const [all, setAll] = useState(false);
   const sel = x.selected ? index.byId.get(x.selected) : null;
@@ -33,7 +35,22 @@ function Entry({ x, index, sc }: { x: Extracted; index: Index; sc: Scanner }) {
             <span className={`rounded-full border px-2 py-0.5 text-xs ${st.cls}`}>{st.label}</span>
             <span className="text-xs text-mute">OCR {x.ocrConf}%</span>
             {x.status !== 'none' && <span className="text-xs text-mute">· correspondance {Math.round(x.sim * 100)}%</span>}
-            {x.count > 1 && <span className="text-xs text-mute">· lu {x.count}×</span>}
+            {x.count > 1 && <span className="text-xs text-mute">· {t('lu', 'قُرئ')} {x.count}×</span>}
+            {x.status !== 'none' && (
+              <label className="ms-auto flex items-center gap-1 text-xs text-mute">
+                {t('Qté', 'الكمية')}
+                <input
+                  type="number"
+                  min={0}
+                  inputMode="numeric"
+                  value={x.qty ?? ''}
+                  placeholder="?"
+                  onChange={(e) => sc.setQty(x.id, e.target.value === '' ? null : Math.max(0, parseInt(e.target.value, 10) || 0))}
+                  className="w-16 rounded-lg border border-line bg-surface2 px-2 py-1 text-ink"
+                  aria-label={t('Quantité lue (modifiable)', 'الكمية المقروءة (قابلة للتعديل)')}
+                />
+              </label>
+            )}
           </div>
           <p className="mt-1 break-words font-mono text-xs text-mute" dir="auto">
             « {x.raw} »
@@ -63,7 +80,7 @@ function Entry({ x, index, sc }: { x: Extracted; index: Index; sc: Scanner }) {
             <MedRow med={sel} dense />
           </div>
           <button type="button" onClick={() => setSel(null)} className="mr-3 shrink-0 rounded-lg border border-line px-2.5 py-1 text-xs text-mute hover:text-ink">
-            Changer
+            {t('Changer', 'تغيير')}
           </button>
         </div>
       ) : x.candidates.length > 0 ? (
@@ -88,12 +105,12 @@ function Entry({ x, index, sc }: { x: Extracted; index: Index; sc: Scanner }) {
           )}
         </div>
       ) : (
-        <p className="px-4 py-3 text-sm text-mute">Aucune présentation proposée pour ce texte.</p>
+        <p className="px-4 py-3 text-sm text-mute">{t('Aucune présentation proposée pour ce texte.', 'لا يوجد اقتراح لهذا النص.')}</p>
       )}
 
       <div className="border-t border-line px-4 py-2">
         <button type="button" onClick={() => setManual((v) => !v)} className="text-xs text-accent">
-          {manual ? 'Fermer la correction manuelle' : 'Corriger manuellement (chercher dans la nomenclature)'}
+          {manual ? t('Fermer la correction manuelle', 'إغلاق التصحيح اليدوي') : t('Corriger manuellement (chercher dans le catalogue)', 'تصحيح يدوي (بحث في الدليل)')}
         </button>
         {manual && (
           <div className="mt-2">
@@ -113,12 +130,12 @@ function Entry({ x, index, sc }: { x: Extracted; index: Index; sc: Scanner }) {
   );
 }
 
-function Collapsible({ med, index, clinical, onOpen, open }: { med: Med; index: Index; clinical: ClinicalStore | null; onOpen: (id: string) => void; open: boolean }) {
+function Collapsible({ med, index, clinical, onOpen, open, qty }: { med: Med; index: Index; clinical: ClinicalStore | null; onOpen: (id: string) => void; open: boolean; qty?: number | null }) {
   return (
     <details open={open} className="rounded-3xl border border-line bg-bg">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-3xl bg-surface px-4 py-3">
         <div className="min-w-0">
-          <span className="font-semibold">{med.b}</span> <span className="text-accent">{med.g}</span>
+          <span className="font-semibold">{med.b}</span> <span className="text-accent">{med.g}</span>{qty ? <span className="ms-2 rounded-full border border-line px-2 text-xs text-mute">× {qty}</span> : null}
           <div className="truncate text-xs text-mute">
             {med.f} · {med.d}
           </div>
@@ -145,10 +162,13 @@ export function ScannerView({
   onPick: () => void;
   onOpen: (id: string) => void;
 }) {
+  const t = useT();
   const { state } = sc;
   const items = state.items;
   const selectedMeds = items.map((x) => (x.selected ? index.byId.get(x.selected) : undefined)).filter((m): m is Med => !!m);
   const unique = [...new Map(selectedMeds.map((m) => [m.i, m])).values()];
+  const qtyOf = new Map<string, number>();
+  for (const x of items) if (x.selected && x.qty) qtyOf.set(x.selected, (qtyOf.get(x.selected) ?? 0) + x.qty);
   const toConfirm = items.filter((x) => x.status !== 'sure' && x.status !== 'none' && !x.selected);
   const sure = items.filter((x) => x.selected);
   const none = items.filter((x) => x.status === 'none' && !x.selected);
@@ -177,15 +197,15 @@ export function ScannerView({
           </h1>
           <div className="flex gap-2">
             <button type="button" onClick={() => sc.setPhase('review')} className="rounded-xl border border-line px-3 py-1.5 text-sm hover:bg-surface2">
-              ← Vérification
+              {t('← Vérification', 'مراجعة ←')}
             </button>
             <button type="button" onClick={() => { sc.reset(); onPick(); }} className="rounded-xl border border-accent/50 px-3 py-1.5 text-sm text-accent hover:bg-accent/10">
-              Nouvelle capture
+              {t('Nouvelle capture', 'لقطة جديدة')}
             </button>
           </div>
         </div>
         {unique.map((m, i) => (
-          <Collapsible key={m.i} med={m} index={index} clinical={clinical} onOpen={onOpen} open={unique.length <= 3 || i === 0} />
+          <Collapsible key={m.i} med={m} index={index} clinical={clinical} onOpen={onOpen} open={unique.length <= 3 || i === 0} qty={qtyOf.get(m.i)} />
         ))}
       </div>
     );
@@ -195,7 +215,7 @@ export function ScannerView({
     return (
       <div className="space-y-5 pb-24">
         <div>
-          <h1 className="text-xl font-semibold">Vérification des médicaments détectés</h1>
+          <h1 className="text-xl font-semibold">{t('Vérification des médicaments détectés', 'مراجعة الأدوية المكتشفة')}</h1>
           <p className="text-sm text-mute">
             {items.length} entrée{items.length > 1 ? 's' : ''} lue{items.length > 1 ? 's' : ''} · {unique.length} confirmée{unique.length > 1 ? 's' : ''} ·{' '}
             {toConfirm.length} à confirmer. Retirez les erreurs avec ✕ ou corrigez manuellement.
@@ -205,19 +225,19 @@ export function ScannerView({
 
         {toConfirm.length > 0 && (
           <section className="space-y-2">
-            <h2 className="text-sm font-semibold text-warn">À confirmer ({toConfirm.length})</h2>
+            <h2 className="text-sm font-semibold text-warn">{t('À confirmer', 'للتأكيد')} ({toConfirm.length})</h2>
             <ul className="space-y-3">{toConfirm.map((x) => <Entry key={x.id} x={x} index={index} sc={sc} />)}</ul>
           </section>
         )}
         {sure.length > 0 && (
           <section className="space-y-2">
-            <h2 className="text-sm font-semibold text-good">Confirmés ({sure.length})</h2>
+            <h2 className="text-sm font-semibold text-good">{t('Confirmés', 'مؤكَّدة')} ({sure.length})</h2>
             <ul className="space-y-3">{sure.map((x) => <Entry key={x.id} x={x} index={index} sc={sc} />)}</ul>
           </section>
         )}
         {none.length > 0 && (
           <details className="rounded-2xl border border-line">
-            <summary className="cursor-pointer px-4 py-2.5 text-sm text-mute">Texte non reconnu ({none.length}) — colonnes autres que le nom, bruit OCR…</summary>
+            <summary className="cursor-pointer px-4 py-2.5 text-sm text-mute">{t('Texte non reconnu', 'نص غير معروف')} ({none.length}) — {t('autres colonnes, bruit OCR…', 'أعمدة أخرى، ضجيج OCR…')}</summary>
             <ul className="space-y-3 p-3">{none.map((x) => <Entry key={x.id} x={x} index={index} sc={sc} />)}</ul>
           </details>
         )}
@@ -231,7 +251,7 @@ export function ScannerView({
               onClick={() => sc.setPhase('results')}
               className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-bg disabled:opacity-40"
             >
-              Afficher {unique.length} fiche{unique.length > 1 ? 's' : ''}
+              {t('Afficher', 'عرض')} {unique.length} {t(unique.length > 1 ? 'fiches' : 'fiche', 'بطاقة')}
             </button>
           </div>
         </div>
@@ -241,22 +261,22 @@ export function ScannerView({
 
   return (
     <div className="mx-auto max-w-xl space-y-5 py-8 text-center">
-      <h1 className="text-2xl font-semibold">Scanner Capture</h1>
+      <h1 className="text-2xl font-semibold">{t('Scanner Capture', 'مسح لقطة الشاشة')}</h1>
       <p className="text-sm text-mute">
         Importez une ou plusieurs captures d’écran de listes de médicaments (XpertPharm). Le texte est lu localement (OCR) puis rapproché de la
         nomenclature.
       </p>
       <button type="button" onClick={onPick} className="rounded-2xl bg-accent px-6 py-3 font-semibold text-bg">
-        Choisir des captures
+        {t('Choisir des captures', 'اختيار لقطات الشاشة')}
       </button>
       <p className="text-xs text-mute">Astuce : sous Windows, Win+Maj+S puis Ctrl+V ici colle directement une capture.</p>
       <label className="mx-auto flex w-fit items-center gap-2 text-sm text-mute">
         <input type="checkbox" checked={state.arabic} onChange={(e) => sc.setArabic(e.target.checked)} className="accent-teal-400" />
-        Texte arabe présent (charge le modèle arabe, plus lent)
+        {t('Texte arabe présent (charge le modèle arabe, plus lent)', 'يوجد نص عربي (يحمّل نموذج العربية، أبطأ)')}
       </label>
       {state.error && <p className="text-sm text-bad">{state.error}</p>}
       <p className="rounded-xl border border-line bg-surface px-4 py-3 text-xs text-mute">
-        Confidentialité : aucune capture n’est envoyée à un serveur, ni enregistrée. Aucun nom de patient n’est lu ni conservé.
+        {t('Confidentialité : aucune capture n’est envoyée à un serveur, ni enregistrée. Aucun nom de patient n’est lu ni conservé.', 'الخصوصية: لا تُرسل أي لقطة إلى خادم ولا تُحفظ. ولا يُقرأ أو يُحفظ أي اسم مريض.')}
       </p>
     </div>
   );

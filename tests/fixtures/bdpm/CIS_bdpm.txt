@@ -1,0 +1,11 @@
+61378274	CIPROFLOXACINE EG 500 mg, comprimé pelliculé	comprimé pelliculé	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		EG LABO	Non
+62611660	VASTAREL 35 mg, comprimé pelliculé à libération modifiée	comprimé pelliculé à libération modifiée	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		LES LABORATOIRES SERVIER	Non
+67037162	ZOLADEX 3,6 mg, implant en seringue préremplie pour voie sous-cutanée	implant	sous-cutanée	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		ASTRAZENECA	Non
+66849292	MEDIVEINE 300 mg, comprimé	comprimé	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		ELERTE	Non
+64871233	MAXILASE MAUX DE GORGE ALPHA-AMYLASE 200 U. CEIP/ml, sirop	sirop	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		OPELLA HEALTHCARE FRANCE SAS	Non
+99000001	MAXILASE-TEST 3 000 U CEIP, comprimé enrobé	comprimé enrobé	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		TEST	Non
+99000002	CIPROFLOXACINE TEST 250 mg, comprimé pelliculé	comprimé pelliculé	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		TEST	Non
+99000003	CIPROFLOXACINE TEST 0,3 %, collyre	collyre en solution	ophtalmique	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		TEST	Non
+99000004	ZOLADEX LP TEST 10,8 mg, implant en seringue préremplie	implant	sous-cutanée	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		TEST	Non
+99000005	TRIMETAZIDINE TEST 35 mg, comprimé pelliculé	comprimé pelliculé	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		TEST	Non
+99000006	KIT TEST, comprimé et solvant	comprimé	orale	Autorisation active	Procédure nationale	Commercialisée	01/01/2000	Valide		TEST	Non

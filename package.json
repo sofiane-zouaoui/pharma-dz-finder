@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "PharmaDZ Finder — référence pharmaceutique personnelle basée sur la Nomenclature Nationale algérienne",
+  "description": "PharmaDZ Finder — référence pharmaceutique personnelle basée sur le catalogue algérien",
   "scripts": {
     "pretest": "node scripts/copy-ocr-assets.mjs",
     "predev": "node scripts/copy-ocr-assets.mjs",
@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "data:update": "node scripts/update-data.mjs",
+    "data:import": "tsx scripts/import-catalogue.ts",
+    "bdpm:candidates": "tsx scripts/build-bdpm-candidates.ts",
     "clinical:validate": "node scripts/validate-clinical.mjs && node scripts/validate-images.mjs"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",

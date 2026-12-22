@@ -51,14 +51,17 @@ export async function recognizeSegments(
   image: Parameters<Worker['recognize']>[0],
   imageIndex: number,
   psm: PSM = PSM.SINGLE_BLOCK,
+  lineOffset = 0,
 ): Promise<Segment[]> {
   await worker.setParameters({ tessedit_pageseg_mode: psm });
   const { data } = await worker.recognize(image, {}, { blocks: true });
   const blocks = ((data as unknown as { blocks?: RawBlock[] | null }).blocks ?? []) as RawBlock[];
   const segments: Segment[] = [];
+  let lineNo = lineOffset;
   for (const b of blocks)
     for (const p of b.paragraphs ?? [])
       for (const l of p.lines ?? []) {
+        lineNo++;
         const words: OcrWord[] = (l.words ?? []).map((w) => ({
           text: w.text,
           conf: w.confidence,
@@ -67,7 +70,7 @@ export async function recognizeSegments(
           x1: w.bbox.x1,
           y1: w.bbox.y1,
         }));
-        segments.push(...segmentLine(words, imageIndex));
+        segments.push(...segmentLine(words, imageIndex, lineNo));
       }
   return segments;
 }

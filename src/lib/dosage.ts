@@ -28,3 +28,15 @@ export function extractDosages(text: string): string[] {
   while ((m = re.exec(text))) out.push(canonPart(`${m[1]}${m[2]}`));
   return out;
 }
+
+/**
+ * Dosage « principal » d'une ligne de catalogue : retire les astérisques, les alternatives (« OU 250MG/5ML… »,
+ * « - 500MG/10ML ») et les parenthèses d'équivalence. Le texte d'origine reste conservé tel quel dans les données.
+ */
+export function primaryDose(g: string | undefined | null): string {
+  if (!g) return '';
+  let s = g.replace(/\*+/g, ' ').trim();
+  s = s.split(/\s+(?:OU|ET\/OU)\s+|\s+-\s+|;/i)[0];
+  s = s.replace(/\(.*$/, '').trim();
+  return s;
+}

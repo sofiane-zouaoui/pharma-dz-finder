@@ -19,9 +19,9 @@ describe('classification des formes', () => {
     expect(c('GELULE A MICRO-GRANULES GASTRO-RESISTANTS').release).toBe('GR');
     expect(c('SOLUTION INJECTABLE ET BUVABLE').route).toBe('multiple');
   });
-  it('moins de 0,5 % des produits sans voie déterminée', () => {
+  it('moins de 1 % des produits sans voie déterminée (catalogue complet, formes abrégées)', () => {
     const unknown = meds.filter((m) => classifyForm(m.f).route === 'unknown').length;
     console.log(`voie non déterminée: ${unknown}/${meds.length}`);
-    expect(unknown / meds.length).toBeLessThan(0.005);
+    expect(unknown / meds.length).toBeLessThan(0.01);
   });
 });

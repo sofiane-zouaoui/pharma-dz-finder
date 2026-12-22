@@ -4,8 +4,7 @@ const root = new URL('../public/', import.meta.url);
 const store = JSON.parse(readFileSync(new URL('data/images.json', root), 'utf8'));
 const errors = [];
 for (const e of store.entries ?? []) {
-  const w = `image ${e.medId ?? '?'}`;
-  if (!e.medId) errors.push('entrée sans medId');
+  const w = `image ${e.verifiedFor?.brand ?? e.medId ?? '?'}`;
   if (!/^(images\/|https:\/\/)/.test(e.src ?? '')) errors.push(`${w}: src doit commencer par images/ ou https://`);
   if (e.src?.startsWith('images/') && !existsSync(new URL(e.src, root))) errors.push(`${w}: fichier ${e.src} introuvable`);
   for (const k of ['brand', 'dosage', 'form']) if (!e.verifiedFor?.[k]) errors.push(`${w}: verifiedFor.${k} manquant`);

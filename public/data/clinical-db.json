@@ -1,0 +1,450 @@
+{
+ "meta": {
+  "schema_version": "1.1.0",
+  "language_fields": [
+   "fr",
+   "ar"
+  ],
+  "policy": "Ne publier que les fiches dont la correspondance produit est validée. 'verified' = notice du produit algérien lui-même ; 'partially_verified' = référence officielle étrangère compatible (substance, dosage, forme, voie, libération identiques) et/ou champs manquants ; 'needs_review' / 'unavailable' / 'rejected' n'affichent jamais de contenu clinique.",
+  "migrated_from": "clinical.json v2 (5 fiches)"
+ },
+ "records": [
+  {
+   "id": "ciprofloxacine-500-cp-pellicule",
+   "match": {
+    "dci": [
+     "ciprofloxacine"
+    ],
+    "strength": "500MG",
+    "form": "COMPRIME PELLICULE",
+    "forms": [
+     "COMPRIME PELLICULE",
+     "COMPRIME PELLICULE SECABLE"
+    ],
+    "route": "oral",
+    "release": "STD",
+    "brand_aliases": []
+   },
+   "content": {
+    "fr": {
+     "type": "Antibiotique de la famille des fluoroquinolones (ATC J01MA02)",
+     "uses": [
+      "Adulte : infections bactériennes des voies respiratoires basses (dont exacerbation de BPCO, pneumonies), otites moyennes chroniques purulentes, sinusites chroniques aiguës, infections urinaires (cystite aiguë non compliquée et BPCO : seulement si les antibiotiques habituels sont jugés inappropriés ; pyélonéphrite, infections compliquées, prostatite), infections génitales, gastro-intestinales (dont diarrhée du voyageur) et intra-abdominales, peau et parties molles, os et articulations ; prophylaxie des infections invasives à Neisseria meningitidis ; maladie du charbon. Enfant/adolescent : uniquement sous contrôle d'un spécialiste (mucoviscidose, infections urinaires compliquées/pyélonéphrite, charbon). Tenir compte de la résistance bactérienne et des recommandations officielles."
+     ],
+     "how_to_take": "Avaler le comprimé avec une boisson, sans le croquer ni l'écraser. Dose oubliée : la prendre immédiatement ou au plus tard 6 h avant la prochaine dose prévue ; sinon ne pas la prendre ; ne jamais doubler. Espacer de 1 à 2 h avant ou ≥ 4 h après les produits contenant calcium, magnésium, aluminium, fer, antiacides ou sucralfate.",
+     "timing": "Dose usuelle : 500 mg 2 fois par jour (jusqu'à 750 mg 2 fois par jour selon l'indication) ; la dose et la durée (de la dose unique à plusieurs semaines) dépendent de l'indication, de la sévérité et de la fonction rénale. Le RCP ne précise pas de moment particulier de la journée.",
+     "with_food": "Peut être pris indépendamment des repas ; à jeun, l'absorption est plus rapide. Peut être pris au cours d'un repas contenant des produits laitiers, mais pas en même temps que des produits laitiers (lait, yaourt) ou des boissons enrichies en minéraux (jus d'orange enrichi en calcium) pris seuls hors repas : prendre 1 à 2 h avant ou au moins 4 h après.",
+     "contraindications": [
+      "Hypersensibilité à la ciprofloxacine, aux autres quinolones ou à un excipient",
+      "Association à la tizanidine"
+     ],
+     "precautions": [
+      "Éviter chez les patients ayant eu un effet indésirable grave avec une quinolone/fluoroquinolone.",
+      "Arrêt immédiat dès les premiers signes de tendinite (douleur, gonflement, surtout tendon d'Achille) ; risque accru chez le sujet âgé, l'insuffisant rénal, le greffé et sous corticoïdes (éviter l'association).",
+      "Effets indésirables très rares mais graves, durables et parfois irréversibles (musculo-squelettiques, nerveux, psychiatriques, sensoriels) : arrêter et consulter.",
+      "Photosensibilité : éviter l'exposition importante au soleil/UV.",
+      "Convulsions possibles (prudence en cas de trouble neurologique) ; manifestations psychiatriques possibles.",
+      "Prudence : myasthénie, anévrisme/dissection aortique et valvulopathies, facteurs d'allongement du QT, diabète (dysglycémie), déficit en G6PD.",
+      "Diarrhée sévère et persistante pendant/après le traitement : possible colite associée aux antibiotiques → arrêter ; ne pas utiliser de médicaments inhibant le péristaltisme.",
+      "Bien s'hydrater (cristallurie) ; adapter la dose en cas d'insuffisance rénale.",
+      "Interactions : tizanidine (contre-indiquée), théophylline, méthotrexate (non recommandé), antivitamines K (INR), clozapine, ropinirole, duloxétine, agomélatine, zolpidem, phénytoïne, ciclosporine, sildénafil, médicaments allongeant le QT.",
+      "Grossesse : préférable d'éviter. Allaitement : ne pas utiliser.",
+      "Peut altérer l'aptitude à conduire (effets neurologiques)."
+     ]
+    },
+    "ar": {
+     "type": "مضاد حيوي من عائلة الفلوروكينولونات (J01MA02)",
+     "uses": [
+      "يُستعمل عند البالغين لعلاج العدوى البكتيرية في: الجهاز التنفسي السفلي (ومنها تفاقم الانسداد الرئوي المزمن والتهاب الرئة)، التهاب الأذن الوسطى المزمن القيحي، التهاب الجيوب المزمن الحاد، المسالك البولية (التهاب المثانة الحاد غير المعقد وتفاقم الانسداد الرئوي المزمن فقط عندما تُعتبر المضادات الحيوية المعتادة غير مناسبة؛ والتهاب الحويضة والكلية والتهاب البروستات)، الجهاز التناسلي، الجهاز الهضمي (مثل إسهال المسافر) والبطن، الجلد والأنسجة الرخوة، العظام والمفاصل؛ وللوقاية من العدوى الغازية بالمكورات السحائية، ولداء الجمرة الخبيثة. عند الأطفال والمراهقين: فقط بإشراف مختص (التليف الكيسي، التهابات المسالك البولية المعقدة والتهاب الحويضة والكلية، الجمرة الخبيثة). يجب مراعاة مقاومة البكتيريا والتوصيات الرسمية."
+     ],
+     "how_to_take": "يُبتلع القرص مع مشروب دون مضغه أو سحقه. عند نسيان جرعة: تؤخذ فورا أو قبل الجرعة التالية بـ 6 ساعات على الأكثر؛ وإن بقي أقل من 6 ساعات فلا تؤخذ ويُتابع العلاج كالمعتاد دون مضاعفة الجرعة. يُفصل عن الأدوية المحتوية على الكالسيوم أو المغنيزيوم أو الألمنيوم أو الحديد ومضادات الحموضة والسوكرالفات: قبلها بساعة إلى ساعتين أو بعدها بأربع ساعات على الأقل.",
+     "timing": "الجرعة المعتادة 500 ملغ مرتين في اليوم (وقد تصل إلى 750 ملغ مرتين يوميا حسب الحالة). تختلف الجرعة والمدة (من جرعة واحدة إلى عدة أسابيع) حسب الاستطباب وشدة العدوى ووظيفة الكلى. لا يحدد المرجع وقتا معينا من اليوم.",
+     "with_food": "يمكن تناوله مع الوجبات أو بعيدا عنها؛ وعلى الريق يُمتص أسرع. لا يُؤخذ مع منتجات الألبان (الحليب، اللبن) أو المشروبات المدعّمة بالمعادن (عصير برتقال مدعّم بالكالسيوم) عندما تُتناول وحدها خارج الوجبة: يُؤخذ قبلها بساعة إلى ساعتين أو بعدها بأربع ساعات على الأقل. لا مانع من تناوله أثناء وجبة تحتوي على الألبان.",
+     "contraindications": [
+      "فرط الحساسية للسيبروفلوكساسين أو للكينولونات الأخرى أو لأحد المكونات",
+      "الاستعمال المتزامن مع التيزانيدين"
+     ],
+     "precautions": [
+      "تجنّب الاستعمال عند من أصيبوا سابقا بآثار جانبية خطيرة مع الكينولونات/الفلوروكينولونات.",
+      "التوقف فورا عند أول علامات التهاب الوتر (ألم وتورم، خاصة وتر أخيل)؛ الخطر أعلى عند كبار السن ومرضى الكلى ومتلقي زراعة الأعضاء ومن يتناولون الكورتيكوئيدات — يجب تجنّب الجمع مع الكورتيكوئيدات.",
+      "آثار جانبية نادرة جدا لكنها خطيرة وقد تدوم أو تكون غير عكوسة (عضلية هيكلية، عصبية، نفسية، حسية): التوقف فورا واستشارة الطبيب.",
+      "حساسية للضوء: تجنّب التعرض المطوّل للشمس أو للأشعة فوق البنفسجية.",
+      "قد تحدث تشنجات (حذر عند اضطرابات الجهاز العصبي) واضطرابات نفسية.",
+      "حذر عند: الوهن العضلي، تمدد الأبهر وتسلخه وأمراض الصمامات القلبية، عوامل خطر إطالة المقطع QT، الداء السكري (اضطراب سكر الدم)، نقص الإنزيم G6PD.",
+      "إسهال شديد ومستمر أثناء العلاج أو بعده قد يدل على التهاب القولون المرتبط بالمضادات الحيوية: التوقف واستشارة الطبيب، ولا تُستعمل الأدوية التي تثبّط حركة الأمعاء.",
+      "شرب كمية كافية من السوائل (خطر ترسّب بلورات في البول) وتعديل الجرعة عند قصور الكلى.",
+      "تداخلات: التيزانيدين (ممنوع)، الثيوفيلين، الميثوتريكسات (غير منصوح)، مضادات فيتامين K (مراقبة INR)، كلوزابين، روبينيرول، دولوكسيتين، أجوميلاتين، زولبيديم، فينيتوين، سيكلوسبورين، سيلدينافيل، والأدوية التي تُطيل QT.",
+      "الحمل: يُفضَّل تجنّبه. الرضاعة: لا يُستعمل أثناء الرضاعة.",
+      "قد يؤثر على القدرة على القيادة (تأثيرات عصبية)."
+     ]
+    }
+   },
+   "provenance": {
+    "source_name": "BDPM — RCP CIPROFLOXACINE EG 500 mg (ANSM, mis à jour le 19/08/2026)",
+    "source_url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/61378274/extrait",
+    "document_type": "RCP",
+    "source_version": "2026-08-19",
+    "checked_at": "2026-12-04",
+    "notes": "",
+    "source_id": "61378274",
+    "source_product": "CIPROFLOXACINE EG 500 mg, comprimé pelliculé",
+    "source_holder": "EG LABO – Laboratoires EuroGenerics",
+    "source_country": "France",
+    "matched_on": [
+     "substance active",
+     "dosage",
+     "forme galénique",
+     "voie d'administration",
+     "type de libération"
+    ],
+    "prepared_by": "Extraction et traduction assistées par IA (Claude) à partir du RCP cité — à relire par un pharmacien",
+    "prepared_on": "2026-12-04"
+   },
+   "status": "partially_verified"
+  },
+  {
+   "id": "trimetazidine-35-cp-lm",
+   "match": {
+    "dci": [
+     "trimetazidine"
+    ],
+    "strength": "35MG",
+    "form": "COMPRIME PELLICULE A LIBERATION MODIFIEE",
+    "forms": [
+     "COMPRIME PELLICULE A LIBERATION MODIFIEE"
+    ],
+    "route": "oral",
+    "release": "LM",
+    "brand_aliases": []
+   },
+   "content": {
+    "fr": {
+     "type": "Anti-angineux (cardiologie) — trimétazidine (ATC C01EB15)",
+     "uses": [
+      "Traitement symptomatique, en association, des patients adultes atteints d'angine de poitrine (angor) stable insuffisamment contrôlés ou présentant une intolérance aux traitements antiangineux de première intention."
+     ],
+     "how_to_take": "Voie orale ; comprimé à libération modifiée à avaler au cours des repas (notice). Dose oubliée : reprendre normalement, ne pas doubler la dose.",
+     "timing": "1 comprimé de 35 mg deux fois par jour : une fois le matin et une fois le soir. Le bénéfice doit être réévalué après 3 mois ; arrêt en l'absence de réponse. Insuffisance rénale modérée (ClCr 30–60 ml/min) : 1 comprimé le matin, au petit-déjeuner.",
+     "with_food": "Au moment des repas (matin et soir). Selon le RCP, la pharmacocinétique n'est pas influencée par la prise de repas.",
+     "contraindications": [
+      "Hypersensibilité à la trimétazidine ou à un excipient",
+      "Maladie de Parkinson, symptômes parkinsoniens, tremblement, syndrome des jambes sans repos et autres anomalies motrices associées",
+      "Insuffisance rénale sévère (ClCr < 30 ml/min)"
+     ],
+     "precautions": [
+      "Pas un traitement de la crise d'angor, ni traitement initial de l'angor instable ou de l'infarctus du myocarde.",
+      "Peut induire ou aggraver des symptômes parkinsoniens (tremblement, akinésie, hypertonie) : les rechercher régulièrement, surtout chez le sujet âgé ; arrêt définitif en cas de trouble du mouvement.",
+      "Effets cutanés graves (DRESS, PEAG) : arrêt immédiat et avis médical.",
+      "Risque de chutes (instabilité posturale, hypotension), notamment sous antihypertenseurs.",
+      "Prudence en cas d'insuffisance rénale modérée et chez les sujets de plus de 75 ans (adaptation de dose).",
+      "Grossesse : préférable d'éviter. Allaitement : ne pas utiliser.",
+      "Vertiges et somnolence possibles (conduite). Peut positiver les contrôles antidopage.",
+      "Sécurité/efficacité non établies avant 18 ans. Aucune interaction médicamenteuse identifiée (RCP)."
+     ]
+    },
+    "ar": {
+     "type": "دواء مضاد للذبحة الصدرية (طب القلب) — تريميتازيدين (C01EB15)",
+     "uses": [
+      "علاج أعراض الذبحة الصدرية (الخناق) المستقرة لدى البالغين، بالإضافة إلى أدوية أخرى، عندما لا تكون مضبوطة بشكل كاف أو عند عدم تحمّل العلاجات المضادة للذبحة من الخط الأول."
+     ],
+     "how_to_take": "يؤخذ بالفم؛ قرص ذو تحرر معدَّل يُبتلع أثناء الوجبات (حسب النشرة). عند نسيان جرعة: يُستأنف العلاج بشكل عادي دون مضاعفة الجرعة.",
+     "timing": "قرص واحد (35 ملغ) مرتين في اليوم: صباحا ومساء. تُعاد تقييم الفائدة بعد 3 أشهر ويُوقف العلاج إن لم تكن هناك استجابة. عند قصور الكلى المتوسط (تصفية الكرياتينين 30–60 مل/د): قرص واحد في الصباح مع الفطور.",
+     "with_food": "يؤخذ أثناء الوجبات (صباحا ومساء). وحسب المرجع لا تتأثر الخصائص الحرائكية للدواء بتناول الطعام.",
+     "contraindications": [
+      "فرط الحساسية للتريميتازيدين أو لأحد المكونات",
+      "داء باركنسون أو أعراض باركنسونية أو رعشة أو متلازمة تململ الساقين أو اضطرابات حركية مرتبطة",
+      "قصور كلوي شديد (تصفية الكرياتينين أقل من 30 مل/د)"
+     ],
+     "precautions": [
+      "ليس علاجا لنوبة الذبحة، ولا علاجا أوليا للذبحة غير المستقرة أو لاحتشاء عضلة القلب.",
+      "قد يُحدث أو يُفاقم أعراضا باركنسونية (رعشة، بطء الحركة، تيبّس): تُراقب بانتظام خاصة عند كبار السن، ويُوقف العلاج نهائيا عند ظهور اضطرابات حركية.",
+      "تفاعلات جلدية خطيرة (DRESS، AGEP): التوقف فورا واستشارة الطبيب.",
+      "خطر السقوط بسبب عدم الثبات أو انخفاض الضغط، خاصة عند من يتناولون أدوية الضغط.",
+      "حذر عند قصور الكلى المتوسط وعند من تجاوزوا 75 سنة (تعديل الجرعة).",
+      "الحمل: يُفضَّل تجنّبه. الرضاعة: لا يُستعمل.",
+      "قد يسبب دوارا ونعاسا (القيادة). قد يعطي نتيجة إيجابية في اختبارات المنشطات.",
+      "لم تثبت سلامته وفعاليته دون سن 18 سنة. لم تُحدَّد تداخلات دوائية (حسب المرجع)."
+     ]
+    }
+   },
+   "provenance": {
+    "source_name": "BDPM — RCP et notice VASTAREL 35 mg (ANSM, mis à jour le 16/07/2024)",
+    "source_url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62611660/extrait",
+    "document_type": "RCP",
+    "source_version": "2024-07-16",
+    "checked_at": "2026-12-04",
+    "notes": "Même spécialité (marque et laboratoire) que le produit algérien, mais document français : la notice algérienne peut différer.",
+    "source_id": "62611660",
+    "source_product": "VASTAREL 35 mg, comprimé pelliculé à libération modifiée",
+    "source_holder": "Les Laboratoires Servier",
+    "source_country": "France",
+    "matched_on": [
+     "substance active",
+     "dosage",
+     "forme galénique",
+     "voie d'administration",
+     "type de libération"
+    ],
+    "prepared_by": "Extraction et traduction assistées par IA (Claude) à partir du RCP cité — à relire par un pharmacien",
+    "prepared_on": "2026-12-04"
+   },
+   "status": "partially_verified"
+  },
+  {
+   "id": "gosereline-3-6-implant",
+   "match": {
+    "dci": [
+     "goséréline"
+    ],
+    "strength": "3,6MG",
+    "form": "IMPLANT S.C. EN SERINGUE PRE REMPLIE",
+    "forms": [
+     "IMPLANT S.C. EN SERINGUE PRE REMPLIE"
+    ],
+    "route": "parenteral",
+    "release": "STD",
+    "brand_aliases": []
+   },
+   "content": {
+    "fr": {
+     "type": "Analogue de la GnRH/LHRH — hormonothérapie, goséréline (ATC L02AE03)",
+     "uses": [
+      "Adulte : cancer de la prostate métastasé ; traitement adjuvant à la radiothérapie externe dans le cancer de la prostate localement avancé (T3–T4 / stade C AUA) ; cancer du sein métastatique hormono-dépendant de la femme préménopausée lorsqu'une suppression de la fonction ovarienne est nécessaire. N'est pas un traitement adjuvant du cancer du sein non métastasé."
+     ],
+     "how_to_take": "Implant injecté par voie sous-cutanée dans la paroi abdominale antérieure (sous la ligne ombilicale), en seringue préremplie, par un professionnel de santé. Vérifier qu'une partie de l'implant est visible dans la fenêtre de la seringue, puis pousser le piston à fond. Ne pas piquer dans le muscle ou le péritoine. Prudence : proximité de l'artère épigastrique inférieure, IMC bas, traitement anticoagulant. Utiliser dès l'ouverture de la pochette (intacte) ; conserver ≤ 25 °C.",
+     "timing": "1 implant de 3,6 mg tous les 28 jours. Dans le cancer de la prostate localement avancé (adjuvant à la radiothérapie) : hormonothérapie de 3 ans.",
+     "with_food": "Sans objet (voie sous-cutanée) ; la notice indique « sans objet » pour les interactions avec aliments et boissons.",
+     "contraindications": [
+      "Hypersensibilité à la substance active ou à un composant de l'implant",
+      "Grossesse et allaitement"
+     ],
+     "precautions": [
+      "Risque accru de dépression (parfois sévère) : surveiller l'humeur.",
+      "Lésions au site d'injection (douleur, hématome, hémorragie, lésion vasculaire) ; très rares erreurs d'administration avec choc hémorragique.",
+      "Peut allonger l'intervalle QT : évaluer le rapport bénéfice/risque (antiarythmiques Ia/III, méthadone, moxifloxacine, antipsychotiques).",
+      "Diminution de la densité minérale osseuse ; diminution de la tolérance au glucose (surveiller la glycémie) ; augmentation des cas d'insuffisance cardiaque et d'infarctus (cancer de la prostate).",
+      "Homme : poussée initiale de testostérone ; surveillance étroite le 1er mois si risque d'obstruction urétérale ou de compression médullaire ; un anti-androgène peut être envisagé à l'instauration.",
+      "Femme : exclure une grossesse avant traitement et utiliser une contraception non hormonale ; hémorragie de privation possible le 1er mois.",
+      "Tumeur hypophysaire méconnue : céphalées importantes, troubles visuels possibles. Non indiqué chez l'enfant. Peut positiver les contrôles antidopage."
+     ]
+    },
+    "ar": {
+     "type": "نظير لهرمون GnRH/LHRH — علاج هرموني، غوسيريلين (L02AE03)",
+     "uses": [
+      "عند البالغين: سرطان البروستات النقيلي؛ علاج مساعد للعلاج الإشعاعي الخارجي في سرطان البروستات المتقدم موضعيا (T3–T4)؛ سرطان الثدي النقيلي المعتمد على الهرمونات عند المرأة قبل سن اليأس عندما يلزم كبح وظيفة المبيض. ليس علاجا مساعدا لسرطان الثدي غير النقيلي."
+     ],
+     "how_to_take": "غرسة تُحقن تحت الجلد في جدار البطن الأمامي (تحت مستوى السرة) بمحقنة مُعبّأة مسبقا، بواسطة مختص صحي. يجب التأكد من ظهور جزء من الغرسة في نافذة المحقنة ثم دفع المكبس إلى النهاية. لا يُحقن في العضل أو الصفاق. الحذر بسبب قرب الشريان الشرسوفي السفلي وعند انخفاض مؤشر كتلة الجسم أو العلاج بمضادات التخثر. يُستعمل فور فتح الكيس (إن كان سليما) ويُحفظ عند حرارة لا تتجاوز 25°م.",
+     "timing": "غرسة واحدة (3,6 ملغ) كل 28 يوما. عند استعماله مساعدا للعلاج الإشعاعي في سرطان البروستات المتقدم موضعيا: مدة العلاج الهرموني 3 سنوات.",
+     "with_food": "لا ينطبق (يُعطى تحت الجلد)؛ وتشير النشرة إلى أنه لا توجد تداخلات مع الأطعمة والمشروبات.",
+     "contraindications": [
+      "فرط الحساسية للمادة الفعالة أو لأحد مكونات الغرسة",
+      "الحمل والرضاعة"
+     ],
+     "precautions": [
+      "خطر متزايد للاكتئاب (قد يكون شديدا): مراقبة المزاج.",
+      "إصابات في موضع الحقن (ألم، كدمات، نزيف، إصابة وعائية)، ونادرا جدا صدمة نزفية بسبب خطأ في الإعطاء.",
+      "قد يُطيل المقطع QT: تقييم الفائدة والخطر (مضادات اضطراب النظم من الصنف Ia وIII، الميثادون، الموكسيفلوكساسين، مضادات الذهان).",
+      "نقص كثافة العظام؛ ضعف تحمّل الغلوكوز (مراقبة سكر الدم)؛ زيادة حالات قصور القلب واحتشاء العضلة القلبية لدى مرضى سرطان البروستات.",
+      "عند الرجال: ارتفاع مؤقت للتستوستيرون في البداية؛ مراقبة دقيقة خلال الشهر الأول عند خطر انسداد الحالب أو انضغاط النخاع الشوكي؛ يمكن التفكير في مضاد للأندروجين عند البدء.",
+      "عند النساء: استبعاد الحمل قبل العلاج واستعمال وسائل منع حمل غير هرمونية؛ قد يحدث نزيف انسحابي في الشهر الأول.",
+      "ورم النخامية غير المعروف: قد تظهر صداعات شديدة واضطرابات بصرية. غير مخصص للأطفال. قد يعطي نتيجة إيجابية في اختبارات المنشطات."
+     ]
+    }
+   },
+   "provenance": {
+    "source_name": "BDPM — RCP et notice ZOLADEX 3,6 mg (ANSM, mis à jour le 24/06/2026)",
+    "source_url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67037162/extrait",
+    "document_type": "RCP",
+    "source_version": "2026-06-24",
+    "checked_at": "2026-12-04",
+    "notes": "Même spécialité (marque et laboratoire) que le produit algérien, mais document français. Le dosage 10,8 mg n'est PAS couvert (autre RCP).",
+    "source_id": "67037162",
+    "source_product": "ZOLADEX 3,6 mg, implant en seringue préremplie pour voie sous-cutanée",
+    "source_holder": "AstraZeneca",
+    "source_country": "France",
+    "matched_on": [
+     "substance active",
+     "dosage",
+     "forme galénique",
+     "voie d'administration",
+     "type de libération"
+    ],
+    "prepared_by": "Extraction et traduction assistées par IA (Claude) à partir du RCP cité — à relire par un pharmacien",
+    "prepared_on": "2026-12-04"
+   },
+   "status": "partially_verified"
+  },
+  {
+   "id": "diosmine-300-comprime",
+   "match": {
+    "dci": [
+     "diosmine"
+    ],
+    "strength": "300MG",
+    "form": "COMPRIME",
+    "forms": [
+     "COMPRIME"
+    ],
+    "route": "oral",
+    "release": "STD",
+    "brand_aliases": []
+   },
+   "content": {
+    "fr": {
+     "type": "Veinotrope, vasculoprotecteur et veinotonique (diosmine)",
+     "uses": [
+      "Amélioration des symptômes de l'insuffisance veino-lymphatique (jambes lourdes, douleurs, impatiences du primo-décubitus) ; traitement d'appoint des troubles fonctionnels de la fragilité capillaire ; traitement des signes fonctionnels de la crise hémorroïdaire."
+     ],
+     "how_to_take": "Voie orale. Le RCP ne donne pas d'autre instruction de prise que le rythme et le moment des repas.",
+     "timing": "Posologie moyenne : 2 comprimés par jour (1 à midi et 1 le soir). Crise hémorroïdaire : 4 à 6 comprimés par jour, traitement de courte durée.",
+     "with_food": "Pris au moment des repas (RCP).",
+     "contraindications": [
+      "Hypersensibilité à l'un des constituants"
+     ],
+     "precautions": [
+      "Crise hémorroïdaire : ne dispense pas du traitement spécifique des autres maladies anales ; traitement de courte durée ; si les symptômes ne cèdent pas rapidement, examen proctologique et révision du traitement.",
+      "Notice : consulter si la gêne/fragilité des vaisseaux ne s'améliore pas après 15 jours.",
+      "Contient du lactose : déconseillé en cas d'intolérance au galactose, de déficit en lactase de Lapp ou de malabsorption du glucose/galactose.",
+      "Aucune interaction cliniquement significative connue (RCP).",
+      "Grossesse : aucun effet néfaste rapporté à ce jour. Allaitement : déconseillé pendant le traitement.",
+      "Hygiène de vie (notice) : éviter soleil, chaleur, station debout prolongée, excès de poids ; la marche favorise la circulation."
+     ],
+     "side_effects": [
+      "troubles digestifs banals (≈ 1 %)."
+     ]
+    },
+    "ar": {
+     "type": "دواء وريدي مقوٍّ للأوردة وواقٍ للأوعية الدموية (ديوسمين)",
+     "uses": [
+      "تخفيف أعراض القصور الوريدي اللمفاوي (ثقل الساقين، الألم، تململ الساقين عند الاستلقاء)؛ علاج مساعد لاضطرابات هشاشة الشعيرات الدموية الوظيفية؛ علاج العلامات الوظيفية لنوبة البواسير."
+     ],
+     "how_to_take": "يؤخذ بالفم. لا يذكر المرجع تعليمات أخرى لطريقة التناول غير الجرعات وتوقيتها مع الوجبات.",
+     "timing": "المعدل المتوسط: قرصان في اليوم (قرص عند الظهر وقرص في المساء). في نوبة البواسير: 4 إلى 6 أقراص يوميا، لمدة قصيرة.",
+     "with_food": "يؤخذ أثناء الوجبات (حسب المرجع).",
+     "contraindications": [
+      "فرط الحساسية لأحد المكونات"
+     ],
+     "precautions": [
+      "في نوبة البواسير: لا يغني الدواء عن علاج أمراض الشرج الأخرى؛ العلاج قصير المدة؛ وإن لم تزُل الأعراض بسرعة يلزم فحص الشرج والمستقيم ومراجعة العلاج.",
+      "حسب النشرة: يُستشار الطبيب إن لم يتحسن الثقل أو هشاشة الأوعية بعد 15 يوما.",
+      "يحتوي على اللاكتوز: غير مناسب عند عدم تحمّل الغالاكتوز أو نقص اللاكتاز أو سوء امتصاص الغلوكوز/الغالاكتوز.",
+      "لا توجد تداخلات دوائية ذات دلالة سريرية معروفة (حسب المرجع).",
+      "الحمل: لم يُبلَّغ عن أثر ضار حتى الآن. الرضاعة: لا يُنصح بها أثناء العلاج.",
+      "نصائح النشرة: تجنّب الشمس والحرارة والوقوف الطويل وزيادة الوزن؛ والمشي يفيد الدورة الدموية."
+     ],
+     "side_effects": [
+      "اضطرابات هضمية بسيطة (نحو 1%)."
+     ]
+    }
+   },
+   "provenance": {
+    "source_name": "BDPM — RCP et notice MEDIVEINE 300 mg (ANSM, mis à jour le 29/02/2012)",
+    "source_url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66849292/extrait",
+    "document_type": "RCP",
+    "source_version": "2012-02-29",
+    "checked_at": "2026-12-04",
+    "notes": "RCP ancien (2012). Les comprimés pelliculés (ex. DIOVEINE) ne sont pas couverts par cette référence.",
+    "source_id": "66849292",
+    "source_product": "MEDIVEINE 300 mg, comprimé",
+    "source_holder": "Laboratoire des Réalisations Thérapeutiques ELERTE",
+    "source_country": "France",
+    "matched_on": [
+     "substance active",
+     "dosage",
+     "forme galénique",
+     "voie d'administration",
+     "type de libération"
+    ],
+    "prepared_by": "Extraction et traduction assistées par IA (Claude) à partir du RCP cité — à relire par un pharmacien",
+    "prepared_on": "2026-12-04"
+   },
+   "status": "partially_verified"
+  },
+  {
+   "id": "alpha-amylase-200-sirop",
+   "match": {
+    "dci": [
+     "alpha-amylase"
+    ],
+    "strength": "200 U CEIP/ML",
+    "form": "SIROP",
+    "forms": [
+     "SIROP"
+    ],
+    "route": "oral",
+    "release": "STD",
+    "brand_aliases": []
+   },
+   "content": {
+    "fr": {
+     "type": "Enzyme à visée anti-inflammatoire (alpha-amylase) — préparation pour la gorge",
+     "uses": [
+      "Traitement d'appoint des états congestifs de l'oropharynx : maux de gorge peu intenses et sans fièvre. Devant des signes généraux d'infection bactérienne, une antibiothérapie générale doit être envisagée."
+     ],
+     "how_to_take": "Voie orale. Flacon à bouchon sécurité-enfant : tourner le bouchon en appuyant dessus pour l'ouvrir. Ne pas prolonger le traitement au-delà de 5 jours sans avis médical. Après ouverture, ne pas conserver plus de 10 jours ; conserver à moins de 25 °C.",
+     "timing": "3 fois par jour. Adulte : 1 cuillère à soupe (15 ml). Enfant de plus de 3 ans (> 15 kg) : 2 cuillères à café (10 ml). Nourrisson et enfant de 6 mois à 3 ans (7 à 15 kg) : 1 cuillère à café (5 ml). Sans amélioration au bout de 5 jours : avis médical. Le RCP ne précise pas de moment particulier de la journée.",
+     "with_food": "Aucun rapport avec les repas n'est précisé dans le RCP (la notice indique « sans objet » pour les aliments et boissons).",
+     "contraindications": [
+      "Hypersensibilité à l'alpha-amylase ou à l'un des excipients, notamment les parabènes"
+     ],
+     "precautions": [
+      "Réévaluer la conduite à tenir en cas de fièvre ou de nouveaux symptômes (maux de gorge importants, céphalées, nausées, vomissements) ; ne pas utiliser de façon prolongée sans avis médical.",
+      "Réactions d'hypersensibilité, y compris anaphylactiques, possibles dès la première prise (potentiellement graves) : arrêter immédiatement et consulter.",
+      "Contient du saccharose (3,2 g par cuillère à café, 9,6 g par cuillère à soupe) : déconseillé en cas d'intolérance au fructose, de malabsorption du glucose/galactose ou de déficit en sucrase-isomaltase ; à prendre en compte en cas de diabète ou de régime pauvre en sucre.",
+      "Contient des parabènes (E219, E217) : réactions allergiques possibles (parfois retardées). Éthanol en quantité négligeable.",
+      "Grossesse : préférable de ne pas utiliser. Allaitement : à éviter.",
+      "Aucune interaction cliniquement significative connue ; aucun effet sur la conduite."
+     ],
+     "side_effects": [
+      "nausées, vomissements, urticaire, prurit, éruption cutanée, angio-œdème, bronchospasme, réactions anaphylactiques."
+     ]
+    },
+    "ar": {
+     "type": "إنزيم ذو تأثير مضاد للالتهاب (ألفا أميلاز) — مستحضر للحلق",
+     "uses": [
+      "علاج مساعد لحالات احتقان البلعوم الفموي: التهاب الحلق الخفيف دون حمى. عند ظهور علامات عامة لعدوى بكتيرية يجب التفكير في مضاد حيوي عام."
+     ],
+     "how_to_take": "يؤخذ بالفم. القارورة ذات سدادة أمان للأطفال: يُدار السداد مع الضغط عليه لفتحه. لا يُطال العلاج أكثر من 5 أيام دون استشارة طبية. بعد الفتح لا يُحفظ أكثر من 10 أيام، ويُحفظ عند أقل من 25°م.",
+     "timing": "3 مرات في اليوم. البالغ: ملعقة كبيرة (15 مل). الطفل فوق 3 سنوات (أكثر من 15 كغ): ملعقتان صغيرتان (10 مل). الرضيع والطفل من 6 أشهر إلى 3 سنوات (7 إلى 15 كغ): ملعقة صغيرة (5 مل). إن لم يحدث تحسن بعد 5 أيام يلزم استشارة الطبيب. لا يحدد المرجع وقتا معينا من اليوم.",
+     "with_food": "لا يذكر المرجع أي علاقة بالوجبات (تشير النشرة إلى «لا ينطبق» بخصوص الأطعمة والمشروبات).",
+     "contraindications": [
+      "فرط الحساسية للألفا أميلاز أو لأحد المكونات، ولا سيما البارابين"
+     ],
+     "precautions": [
+      "إعادة تقييم الحالة عند ظهور حمى أو أعراض جديدة (ألم حلق شديد، صداع، غثيان، قيء)؛ ولا يُستعمل مطولا دون استشارة طبية.",
+      "قد تحدث تفاعلات فرط حساسية، منها تأقية، منذ الجرعة الأولى (قد تكون خطيرة): التوقف فورا واستشارة الطبيب.",
+      "يحتوي على السكروز (3,2 غ في الملعقة الصغيرة و9,6 غ في الملعقة الكبيرة): لا يُنصح به عند عدم تحمّل الفركتوز أو سوء امتصاص الغلوكوز/الغالاكتوز أو نقص السكراز-إيزومالتاز؛ ويؤخذ في الحسبان عند مرضى السكري أو النظام الغذائي قليل السكر.",
+      "يحتوي على البارابين (E219 وE217): قد يسبب تفاعلات تحسسية (أحيانا متأخرة). كمية الإيثانول ضئيلة.",
+      "الحمل: يُفضَّل عدم استعماله. الرضاعة: يُتجنَّب.",
+      "لا تُعرف تداخلات دوائية ذات دلالة سريرية؛ ولا تأثير على القيادة."
+     ],
+     "side_effects": [
+      "غثيان، قيء، شرى، حكة، طفح جلدي، وذمة وعائية، تشنج قصبي، تفاعلات تأقية."
+     ]
+    }
+   },
+   "provenance": {
+    "source_name": "BDPM — RCP et notice MAXILASE MAUX DE GORGE sirop (ANSM, mis à jour le 20/08/2024)",
+    "source_url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64871233/extrait",
+    "document_type": "RCP",
+    "source_version": "2024-08-20",
+    "checked_at": "2026-12-04",
+    "notes": "Même spécialité (marque) et même concentration (20 000 U.CEIP pour 100 ml = 200 U.CEIP/ml) mais document français : les excipients (saccharose, parabènes) et la notice algérienne peuvent différer.",
+    "source_id": "64871233",
+    "source_product": "MAXILASE MAUX DE GORGE ALPHA-AMYLASE 200 U.CEIP/ml, sirop",
+    "source_holder": "OPELLA HEALTHCARE FRANCE SAS",
+    "source_country": "France",
+    "matched_on": [
+     "substance active",
+     "dosage",
+     "forme galénique",
+     "voie d'administration",
+     "type de libération"
+    ],
+    "prepared_by": "Extraction et traduction assistées par IA (Claude) à partir du RCP cité — à relire par un pharmacien",
+    "prepared_on": "2026-12-04"
+   },
+   "status": "partially_verified"
+  }
+ ]
+}

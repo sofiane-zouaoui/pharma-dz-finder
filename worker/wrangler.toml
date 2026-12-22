@@ -1,0 +1,8 @@
+# Déploiement : `npx wrangler deploy` depuis ce dossier (compte Cloudflare requis) — NON déployé par ce projet.
+name = "pharmadz-api"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Origine du site autorisée (laisser vide = « * »). Exemple : "https://pharma-dz-finder.kykkos2015.workers.dev"
+ALLOWED_ORIGIN = ""

@@ -1,6 +1,11 @@
 import type { Index } from '../lib/data';
 import type { Med } from '../lib/types';
-import { matchClinical, type ClinicalEntry, type ClinicalStore, type ClinicalText } from '../lib/clinical';
+import { useEffect, useState } from 'react';
+import { displayStatus, resolveClinical, type ClinicalEntry, type ClinicalStore, type ClinicalText, type DisplayStatus, type Resolution } from '../lib/clinical';
+import { useLang, useT } from '../i18n';
+import { baseKey } from '../lib/substance';
+import { ExternalCandidates } from './ExternalCandidates';
+import { candidatesGeneratedAt, candidatesOf, loadCandidates, type CandidateRow } from '../lib/candidates';
 import { ROUTE_LABEL, releaseLabel } from '../lib/forms';
 import { ProductImage } from './ProductImage';
 import { SameDci } from './SameDci';
@@ -18,6 +23,18 @@ const Chip = ({ children, tone = 'mute' }: { children: React.ReactNode; tone?: '
     {children}
   </span>
 );
+
+const STATUS_UI: Record<DisplayStatus, { fr: string; ar: string; cls: string }> = {
+  verified: { fr: 'Vérifié', ar: 'موثّق', cls: 'border-good/50 text-good' },
+  partially_verified: { fr: 'Partiellement vérifié', ar: 'موثّق جزئيا', cls: 'border-accent/50 text-accent' },
+  unverified: { fr: 'Non vérifié', ar: 'غير موثّق', cls: 'border-warn/50 text-warn' },
+  unavailable: { fr: 'Indisponible', ar: 'غير متاح', cls: 'border-line text-mute' },
+};
+function StatusBadge({ status }: { status: DisplayStatus }) {
+  const t = useT();
+  const u = STATUS_UI[status];
+  return <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${u.cls}`}>{t(u.fr, u.ar)}</span>;
+}
 
 const fmtDate = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('fr-FR') : undefined);
 
@@ -58,16 +75,20 @@ const SECTIONS: Array<{ key: Key; fr: string; ar: string; tone?: 'warn' }> = [
   { key: 'how', fr: 'Comment le prendre ?', ar: 'كيف يؤخذ؟' },
   { key: 'contraindications', fr: 'Contre-indications', ar: 'موانع الاستعمال', tone: 'warn' },
   { key: 'precautions', fr: 'Précautions', ar: 'تحذيرات واحتياطات', tone: 'warn' },
+  { key: 'sideEffects', fr: 'Effets indésirables', ar: 'الآثار الجانبية' },
 ];
 
-function ClinicalCards({ entry }: { entry: ClinicalEntry }) {
+function ClinicalCards({ entry, differences, status }: { entry: ClinicalEntry; differences: string[]; status: DisplayStatus }) {
   const r = entry.reference;
+  const { lang } = useLang();
+  const t = useT();
   return (
     <section className="space-y-3" aria-label="Informations cliniques">
       <div className="rounded-2xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
         <div className="mb-1 flex flex-wrap items-center gap-2">
-          <Chip tone="accent">{entry.level === 'exact' ? 'Produit exact' : 'Référence compatible'}</Chip>
-          <span className="text-xs text-mute">Document du {fmtDate(r.documentDate)}</span>
+          <StatusBadge status={status} />
+          <Chip tone="accent">{entry.level === 'exact' ? t('Produit exact', 'المنتج نفسه') : differences.length ? t('Référence proche', 'مرجع قريب') : t('Référence compatible', 'مرجع متوافق')}</Chip>
+          <span className="text-xs text-mute">{t('Document du', 'تاريخ الوثيقة')} {fmtDate(r.documentDate)}</span>
         </div>
         <p className="text-mute">
           {entry.level === 'exact' ? (
@@ -79,43 +100,146 @@ function ClinicalCards({ entry }: { entry: ClinicalEntry }) {
             </>
           )}
         </p>
+        {differences.length > 0 && (
+          <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-warn">
+            {differences.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        )}
         {r.note && <p className="mt-1 text-xs text-warn">{r.note}</p>}
       </div>
 
-      {SECTIONS.map((s) => (
+      {SECTIONS.filter((s) => s.key !== 'sideEffects' || entry.fr.sideEffects?.length || entry.ar.sideEffects?.length).map((s) => (
         <div key={s.key} className="rounded-2xl border border-line bg-surface px-4 py-3">
           <div className="mb-2 flex items-baseline justify-between gap-3">
             <h3 className={`text-sm font-semibold ${s.tone === 'warn' ? 'text-warn' : ''}`}>{s.fr}</h3>
             <span className="ar text-sm text-mute">{s.ar}</span>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
-            <div lang="fr">
-              <Body value={entry.fr[s.key]} none={NONE_FR} />
-            </div>
-            <div lang="ar" dir="rtl" className="border-t border-line pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-              <BodyAr value={entry.ar[s.key]} />
-            </div>
-          </div>
+          {(() => {
+            const sep = 'border-t border-line pt-3 sm:border-t-0 sm:pt-0';
+            const fr = (
+              <div lang="fr" dir="ltr" className={lang === 'ar' ? sep + ' sm:border-r sm:pr-5' : ''}>
+                <Body value={entry.fr[s.key]} none={NONE_FR} />
+              </div>
+            );
+            const ar = (
+              <div lang="ar" dir="rtl" className={lang === 'ar' ? '' : sep + ' sm:border-l sm:pl-5'}>
+                <BodyAr value={entry.ar[s.key]} />
+              </div>
+            );
+            // l'ordre du DOM suit la langue choisie (lecture, lecteurs d'écran, RTL)
+            return (
+              <div className={`grid gap-3 sm:grid-cols-2 sm:gap-5 ${lang === 'ar' ? 'sm:[direction:rtl]' : ''}`}>
+                {lang === 'ar' ? (
+                  <>
+                    {ar}
+                    {fr}
+                  </>
+                ) : (
+                  <>
+                    {fr}
+                    {ar}
+                  </>
+                )}
+              </div>
+            );
+          })()}
         </div>
       ))}
     </section>
   );
 }
 
-function Unverified({ med }: { med: Med }) {
+const STAGE_UI = {
+  strict: { label: 'Référence compatible trouvée', cls: 'border-good/40 text-good' },
+  close: { label: 'Forme proche', cls: 'border-warn/40 text-warn' },
+  partial: { label: 'Même substance — écart à vérifier', cls: 'border-warn/40 text-warn' },
+} as const;
+
+function Unverified({ med, res }: { med: Med; res: Resolution }) {
+  const t = useT();
+  const [cands, setCands] = useState<CandidateRow[]>([]);
+  const [when, setWhen] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadCandidates().then((s) => {
+      if (!alive) return;
+      setCands(candidatesOf(s, med));
+      setWhen(candidatesGeneratedAt(s));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [med]);
   return (
-    <div className="rounded-2xl border border-warn/30 bg-warn/5 px-4 py-4">
-      <div className="mb-1 text-sm font-semibold text-warn">Informations cliniques non vérifiées pour cette formulation exacte</div>
-      <p className="text-sm text-mute">
-        Aucune référence officielle compatible (même substance, dosage, forme, voie et libération) n’a été rattachée à{' '}
-        <span className="text-ink">
-          {med.b} {med.g}
-        </span>{' '}
-        ({med.f ?? 'forme ?'}). La nomenclature algérienne ne contient ni indication, ni posologie, ni précaution : rien n’a été déduit ni généré.
-      </p>
-      <p className="ar mt-2 text-sm text-mute">
-        لا يوجد مرجع رسمي مطابق (نفس المادة والجرعة والشكل والطريق والتحرر) لهذه التركيبة، لذلك لا تُعرض معلومات سريرية.
-      </p>
+    <div className="space-y-3">
+      <div className="rounded-2xl border border-warn/30 bg-warn/5 px-4 py-4">
+        <div className="mb-1 flex flex-wrap items-center gap-2 text-sm font-semibold text-warn">
+          <StatusBadge status={displayStatus(res, cands.length > 0)} />
+          {t('Informations cliniques non vérifiées pour cette formulation exacte', 'المعلومات السريرية غير موثّقة لهذه التركيبة بالذات')}
+        </div>
+        <p className="text-sm text-mute">
+          Aucune référence officielle déjà extraite et compatible (substance, dosage, forme, voie, libération) n’est rattachée à{' '}
+          <span className="text-ink">
+            {med.b} {med.g}
+          </span>
+          . La nomenclature algérienne ne contient ni indication ni posologie : rien n’a été déduit ni généré.
+        </p>
+        <p className="ar mt-2 text-sm text-mute">
+          لا يوجد مرجع رسمي مطابق تم استخراج محتواه لهذه التركيبة، لذلك لا تُعرض معلومات سريرية.
+        </p>
+      </div>
+
+      {res.examined.length > 0 && (
+        <div className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm">
+          <h3 className="mb-1 text-sm font-semibold">{t('Références examinées et écartées', 'المراجع المفحوصة والمستبعدة')}</h3>
+          <ul className="space-y-1 text-xs text-mute">
+            {res.examined.map((x) => (
+              <li key={x.entryId}>
+                <span className="text-ink">{x.product}</span> — {x.reasons.join(' ; ')}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <ExternalCandidates query={baseKey(med.d).split(' ').slice(0, 3).join(' ')} />
+
+      {cands.length > 0 && (
+        <div className="rounded-2xl border border-line bg-surface px-4 py-3">
+          <h3 className="mb-1 text-sm font-semibold">{t('Références officielles candidates (BDPM)', 'مراجع رسمية مرشحة (BDPM)')}</h3>
+          <p className="mb-2 text-xs text-mute">
+            RCP français trouvés par substance, dosage, forme, voie et libération{when ? ` (index du ${new Date(when).toLocaleDateString('fr-FR')})` : ''}. Le
+            contenu n’a pas été extrait ni traduit : ouvrez le RCP pour le consulter.
+          </p>
+          <ul className="space-y-2">
+            {cands.map((c) => (
+              <li key={c.cis} className="rounded-xl border border-line bg-surface2 px-3 py-2 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`rounded-full border px-2 py-0.5 text-[11px] ${STAGE_UI[c.stage].cls}`}>{STAGE_UI[c.stage].label}</span>
+                  <a
+                    className="text-accent underline"
+                    href={`https://base-donnees-publique.medicaments.gouv.fr/medicament/${c.cis}/extrait`}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {c.name}
+                  </a>
+                </div>
+                <div className="text-xs text-mute">
+                  {c.form} · {c.holder}
+                </div>
+                {c.differences.map((d) => (
+                  <div key={d} className="text-xs text-warn">
+                    ⚠ {d}
+                  </div>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
@@ -133,7 +257,10 @@ export function Fiche({
   onOpen: (id: string) => void;
   embedded?: boolean;
 }) {
-  const entry = matchClinical(clinical, med);
+  const t = useT();
+  const res = resolveClinical(clinical, med);
+  const entry = res.entry;
+  const merged = index.dups.get(med.i) ?? [];
   const dciQ = encodeURIComponent(med.d.split('/')[0].trim());
   const dailyQ = encodeURIComponent(med.d.split('/')[0].split(' ')[0].toLowerCase());
   return (
@@ -143,18 +270,18 @@ export function Fiche({
           <ProductImage med={med} />
           <div className="min-w-0 flex-1">
             <h1 className={embedded ? 'text-xl font-semibold' : 'text-2xl font-semibold'}>{med.b}</h1>
-            <p className="mt-0.5 text-accent">{med.g ?? 'Dosage non renseigné'}</p>
-            <p className="text-sm">{med.f ?? 'Forme non renseignée'}</p>
+            <p className="mt-0.5 text-accent">{med.g ?? t('Dosage non renseigné', 'الجرعة غير مذكورة')}</p>
+            <p className="text-sm">{med.f ?? t('Forme non renseignée', 'الشكل غير مذكور')}</p>
             <p className="mt-1 text-sm text-mute">
-              DCI : <span className="text-ink">{med.d}</span>
+              {t('DCI', 'الاسم العلمي (DCI)')} : <span className="text-ink" dir="ltr">{med.d}</span>
             </p>
             <p className="text-sm text-mute">
-              {med.lab ?? 'Laboratoire non renseigné'}
+              {med.lab ?? t('Laboratoire non renseigné', 'المخبر غير مذكور')}
               {med.co ? ` (${med.co})` : ''}
             </p>
             {med.c && (
               <p className="text-sm text-mute">
-                Conditionnement : <span className="text-ink">{med.c}</span>
+                {t('Conditionnement', 'التعبئة')} : <span className="text-ink" dir="ltr">{med.c}</span>
               </p>
             )}
           </div>
@@ -163,55 +290,61 @@ export function Fiche({
           {med.t && <Chip tone="accent">{TYPE_LABEL[med.t] ?? med.t}</Chip>}
           {med.o && <Chip>{ORIGIN[med.o] ?? med.o}</Chip>}
           {med.l && <Chip tone="warn">{med.l}</Chip>}
-          {!med.r && <Chip tone="warn">Circuit hospitalier — pas d’usage officine indiqué</Chip>}
-          {med.r === 1 && med.h === 1 && <Chip>Officine + hôpital</Chip>}
+          {med.h === 1 && !med.r && <Chip tone="warn">{t('Circuit hospitalier — pas d’usage officine indiqué', 'استعمال استشفائي — غير مُشار إليه للصيدلية')}</Chip>}
+          {med.r === 1 && med.h === 1 && <Chip>{t('Officine + hôpital', 'صيدلية + مستشفى')}</Chip>}
         </div>
         <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-1 text-xs text-mute sm:grid-cols-2">
           {med.rn && (
             <div className="flex justify-between gap-2">
-              <dt>N° d’enregistrement</dt>
+              <dt>{t('N° d’enregistrement', 'رقم التسجيل')}</dt>
               <dd className="text-ink">{med.rn}</dd>
             </div>
           )}
           {med.rd && (
             <div className="flex justify-between gap-2">
-              <dt>Enregistrement (dernière date)</dt>
+              <dt>{t('Enregistrement (dernière date)', 'تاريخ التسجيل')}</dt>
               <dd className="text-ink">{fmtDate(med.rd)}</dd>
             </div>
           )}
           <div className="flex justify-between gap-2">
-            <dt>Voie (déduite de la forme)</dt>
+            <dt>{t('Voie (déduite de la forme)', 'طريق الإعطاء (مستنتج من الشكل)')}</dt>
             <dd className="text-ink">{ROUTE_LABEL[med.route]}</dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt>Libération (déduite)</dt>
+            <dt>{t('Libération (déduite)', 'نوع التحرر (مستنتج)')}</dt>
             <dd className="text-ink">{releaseLabel(med.release)}</dd>
           </div>
           {med.ob && (
             <div className="col-span-full flex justify-between gap-2">
-              <dt>Observation</dt>
+              <dt>{t('Observation', 'ملاحظة')}</dt>
               <dd className="text-right text-ink">{med.ob}</dd>
             </div>
           )}
         </dl>
       </header>
 
-      {entry ? <ClinicalCards entry={entry} /> : <Unverified med={med} />}
+      {entry ? <ClinicalCards entry={entry} differences={res.differences} status={displayStatus(res, false)} /> : <Unverified med={med} res={res} />}
+
+      {merged.length > 0 && (
+        <p className="rounded-2xl border border-line bg-surface px-4 py-2 text-xs text-mute">
+          {t('Entrées apparentées fusionnées avec cette fiche (conservées dans les données)', 'مدخلات مماثلة مدمجة مع هذه البطاقة (محفوظة في البيانات)')} :{' '}
+          {merged.map((m) => `${m.i} (${m.f ?? '?'}${m.c ? `, ${m.c}` : ''})`).join(' ; ')}
+        </p>
+      )}
 
       <SameDci med={med} index={index} onOpen={onOpen} />
 
       <section className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm" aria-labelledby="sources">
         <h2 id="sources" className="mb-2 text-sm font-semibold">
-          Sources
+          {t('Sources', 'المصادر')}
         </h2>
         <ul className="space-y-2 text-mute">
           <li>
-            <span className="text-ink">Identification du produit :</span> Nomenclature Nationale des Produits Pharmaceutiques à usage de la médecine humaine
-            (Algérie) —{' '}
-            <a className="text-accent underline" href="https://allaouayoucef.github.io/dz-pharma-nomenclature/" target="_blank" rel="noreferrer noopener">
-              jeu de données
-            </a>
-            {index.meta ? ` — ${index.meta.editionStatement}` : ''}. Inscription ≠ disponibilité en officine.
+            <span className="text-ink">{t('Identification du produit :', 'تعريف المنتج:')}</span>{' '}
+            {t('catalogue algérien fourni (classeur Excel, source de référence)', 'الدليل الجزائري المقدَّم (ملف Excel، المرجع الأساسي)')}
+            {index.meta ? ` — ${index.meta.editionStatement}` : ''}
+            {med.src === 'n' ? ` — ${t('ligne issue de l’ancienne nomenclature, absente du catalogue fourni', 'سطر من القائمة الوطنية القديمة وغير موجود في الدليل المقدَّم')}` : ''}.{' '}
+            {t('Un enregistrement n’est pas une preuve de commercialisation actuelle.', 'التسجيل ليس دليلا على التسويق الحالي.')}
           </li>
           {entry ? (
             <li>

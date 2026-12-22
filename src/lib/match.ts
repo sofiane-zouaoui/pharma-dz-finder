@@ -18,10 +18,13 @@ export interface Segment {
   text: string;
   conf: number; // 0..100
   image: number; // index de la capture
+  line?: number; // n° de ligne OCR dans la capture
+  x0?: number; // position horizontale (pour retrouver la colonne « Qté »)
+  x1?: number;
 }
 
 /** Sépare une ligne OCR en segments (colonnes) quand l'espace horizontal entre deux mots est anormalement grand. */
-export function segmentLine(wordsIn: OcrWord[], image: number): Segment[] {
+export function segmentLine(wordsIn: OcrWord[], image: number, line = 0): Segment[] {
   const ws = wordsIn.filter((w) => w.text.trim()).sort((a, b) => a.x0 - b.x0);
   if (!ws.length) return [];
   const heights = ws.map((w) => w.y1 - w.y0).sort((a, b) => a - b);
@@ -32,7 +35,7 @@ export function segmentLine(wordsIn: OcrWord[], image: number): Segment[] {
   const flush = () => {
     const text = cur.map((w) => w.text).join(' ').trim();
     const conf = cur.reduce((a, w) => a + w.conf, 0) / cur.length;
-    if (text) segs.push({ text, conf, image });
+    if (text) segs.push({ text, conf, image, line, x0: cur[0].x0, x1: cur[cur.length - 1].x1 });
   };
   for (let i = 1; i < ws.length; i++) {
     if (ws[i].x0 - ws[i - 1].x1 > gapMax) {
@@ -63,6 +66,8 @@ export interface Extracted {
   candidates: Med[]; // présentations proposées (jamais substituées silencieusement)
   selected: string | null; // id de la présentation confirmée (pré-rempli seulement si sûr)
   count: number; // nb d'occurrences fusionnées
+  qty: number | null; // quantité lue dans la capture (modifiable) ; null = illisible, jamais inventée
+  qtyFrom: 'colonne' | 'ligne' | null;
 }
 
 const NOISE = new Set([
@@ -201,6 +206,8 @@ export function matchSegment(index: Index, seg: Segment): Extracted | null {
     candidates: [],
     selected: null,
     count: 1,
+    qty: null,
+    qtyFrom: null,
     ...partial,
   });
 
@@ -301,19 +308,55 @@ export function matchSegment(index: Index, seg: Segment): Extracted | null {
   return null;
 }
 
-/** Fusionne les doublons (même présentation lue plusieurs fois, ou même texte non reconnu). */
+const QTY_HEADER = /^(qt[eé]s?|quantit[eé]s?|qty|nb)\.?$/i;
+const isQtyToken = (t: string) => /^\d{1,3}$/.test(t.trim());
+
+/**
+ * Quantité d'une ligne : colonne « Qté » repérée par son en-tête (centre horizontal), sinon premier entier isolé (1–999)
+ * situé à droite du nom, hors numéro de ligne en tête. Aucune quantité n'est inventée : null si rien de lisible.
+ */
+function quantityFor(seg: Segment, lineMates: Segment[], qtyCenter: number | undefined): { qty: number; from: 'colonne' | 'ligne' } | null {
+  const nums = lineMates.filter((m) => m !== seg && isQtyToken(m.text) && m.x0 !== undefined);
+  if (qtyCenter !== undefined) {
+    const col = nums
+      .map((m) => ({ m, d: Math.abs(((m.x0 ?? 0) + (m.x1 ?? 0)) / 2 - qtyCenter) }))
+      .filter((x) => x.d < 80)
+      .sort((a, b) => a.d - b.d)[0];
+    if (col) return { qty: parseInt(col.m.text, 10), from: 'colonne' };
+  }
+  const right = nums.filter((m) => (m.x0 ?? 0) > (seg.x1 ?? 0)).sort((a, b) => (a.x0 ?? 0) - (b.x0 ?? 0));
+  if (right.length) return { qty: parseInt(right[0].text, 10), from: 'ligne' };
+  return null;
+}
+
+/** Fusionne les doublons (même présentation lue plusieurs fois, ou même texte non reconnu) et additionne les quantités lues. */
 export function extractAll(index: Index, segments: Segment[]): Extracted[] {
   const out: Extracted[] = [];
   const seen = new Map<string, Extracted>();
+  const lines = new Map<string, Segment[]>();
+  const qtyCenter = new Map<number, number>();
+  for (const s of segments) {
+    if (s.line === undefined) continue;
+    (lines.get(`${s.image}:${s.line}`) ?? lines.set(`${s.image}:${s.line}`, []).get(`${s.image}:${s.line}`)!).push(s);
+    if (QTY_HEADER.test(s.text.trim()) && s.x0 !== undefined) qtyCenter.set(s.image, ((s.x0 ?? 0) + (s.x1 ?? 0)) / 2);
+  }
   for (const s of segments) {
     const x = matchSegment(index, s);
     if (!x) continue;
+    if (s.line !== undefined && x.status !== 'none') {
+      const q = quantityFor(s, lines.get(`${s.image}:${s.line}`) ?? [], qtyCenter.get(s.image));
+      if (q) {
+        x.qty = q.qty;
+        x.qtyFrom = q.from;
+      }
+    }
     const key =
       x.status === 'sure' ? `sure:${x.selected}` : `${x.status}:${norm(x.guess)}:${x.dosageRead.map(norm).join('|')}`;
     const prev = seen.get(key);
     if (prev) {
       prev.count++;
       prev.ocrConf = Math.max(prev.ocrConf, x.ocrConf);
+      if (x.qty !== null) prev.qty = (prev.qty ?? 0) + x.qty;
       continue;
     }
     seen.set(key, x);

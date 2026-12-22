@@ -78,7 +78,7 @@ export function useScanner(index: Index | null) {
           let segs = await ocr.recognizeSegments(worker, canvas, i, ocr.PSM.SINGLE_BLOCK);
           if (extractAll(index, segs).filter((x) => x.status !== 'none').length === 0) {
             // repli : texte épars (captures très aérées / multi-colonnes)
-            segs = segs.concat(await ocr.recognizeSegments(worker, canvas, i, ocr.PSM.SPARSE_TEXT));
+            segs = segs.concat(await ocr.recognizeSegments(worker, canvas, i, ocr.PSM.SPARSE_TEXT, 10000));
           }
           all.push(...segs);
           canvas.width = canvas.height = 0; // libère la mémoire ; aucune capture n'est conservée
@@ -112,6 +112,10 @@ export function useScanner(index: Index | null) {
       setState((s) => ({ ...s, items: s.items.map((x) => (x.id === id ? { ...x, selected: medId } : x)) })),
     [],
   );
+  const setQty = useCallback(
+    (id: string, qty: number | null) => setState((s) => ({ ...s, items: s.items.map((x) => (x.id === id ? { ...x, qty, qtyFrom: null } : x)) })),
+    [],
+  );
   const remove = useCallback(
     (id: string) => setState((s) => ({ ...s, items: s.items.filter((x) => x.id !== id) })),
     [],
@@ -120,5 +124,5 @@ export function useScanner(index: Index | null) {
   const reset = useCallback(() => setState((s) => ({ ...initial, arabic: s.arabic })), []);
   const setArabic = useCallback((arabic: boolean) => patch({ arabic }), [patch]);
 
-  return { state, start, setSelected, remove, setPhase, reset, setArabic };
+  return { state, start, setSelected, setQty, remove, setPhase, reset, setArabic };
 }

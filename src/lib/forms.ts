@@ -13,19 +13,19 @@ export interface FormInfo {
 
 const R = {
   ophth: /\b(collyre|colly|ophtalm\w*|ophtal\w*|opht|oculaire\w*)\b/,
-  otic: /\b(auric\w*|aurc|otique)\b/,
+  otic: /\b(auric\w*|auri|aurc|otique)\b/,
   nasal: /\b(nasal\w*|nasale|nas|aero nas|spray nasal\w*)\b|pulv\w* nas|susp\w* nas/,
-  inhal: /\b(inhal\w*|inha|aerosol|nebul\w*|neb|gaz|vapeur)\b/,
-  rectal: /\b(supposit\w*|rectal\w*|rect|rec)\b/,
+  inhal: /\b(inhal\w*|inha|aero\w*|aerosol|nebul\w*|neb|gaz|vapeur)\b/,
+  rectal: /\b(supposit\w*|suppo\w*|supp0\w*|rectal\w*|rect|rec)\b/,
   vaginal: /\b(ovule\w*|vaginal\w*|vagin\w*|gynec\w*)\b/,
   parenteral:
     /\b(inj\w*|perf\w*|perfusion|lyoph\w*|lyophi\w*|solvants?|solv|solvt|seringue|sering\w*|stylo|cartouche\w*|carpule\w*|implant|dialyse\w*|hemodialyse|hemofiltration|intrathecale|intravitre\w*|iv|im|sc|plr)\b|\bi v\b|\bi m\b|\bs c\b|\bpdre\b.*\bsol\b.*\bp\b.*\bper\w*/,
   dermalStrong:
-    /\b(creme\w*|pommade\w*|lotion|derm\w*|cutan\w*|shampo\w*|shampoing|mousse|mousant|vernis|baume|patch|externe|locale|local|applic\w*|appl|gingival\w*|collutoire|bain de bouche|bouche)\b/,
+    /\b(transdermi\w*|pde|collu\w*|tampon|bandelette|creme\w*|pommade\w*|lotion|derm\w*|cutan\w*|shampo\w*|shampoing|mousse|mousant|vernis|baume|patch|externe|locale|local|loc|applic\w*|appli|appl|gingival\w*|collutoire|bain de bouche|bouche)\b/,
   gel: /\bgel\b/,
-  oralStrong: /\b(buv\w*|buvale|buvabe|orale?|oral|sublingual\w*|croquer|sucer|gastro enterale|gouttes?|gttes?|amp buv)\b|\bsol\s*or\b|\bor\b/,
+  oralStrong: /\b(solbuv|buv\w*|buvale|buvabe|orale?|oral|sublingual\w*|croquer|sucer|gastro enterale|gouttes?|gttes?|amp buv)\b|\bsol\s*or\b|\bor\b/,
   oralWeak:
-    /\b(com\w*|copr\w*|gelule\w*|gellule\w*|gelulle|gle|capsule\w*|dragee\w*|drg|gles?|micrgles|granule\w*|sachet\w*|microgranule\w*|micro granule\w*|sirop\w*|poudre|pdre)\b/,
+    /\b(cp|com\w*|copr\w*|gelule\w*|gellule\w*|gelulle|gle|capsule\w*|dragee\w*|drg|caps|gls|grles|micgr|micrgles|gles?|granule\w*|sachet\w*|microgranule\w*|micro granule\w*|sirop\w*|poudre|pdre)\b/,
 };
 
 function detectRoute(input: string): Route {
@@ -90,7 +90,7 @@ function detectRelease(n: string): string {
 }
 
 const FAMILIES: Array<[RegExp, string, Route[]?]> = [
-  [/supposit/, 'suppositoire'],
+  [/suppos?it|\bsuppo\w*|\bsupp0\w*/, 'suppositoire'],
   [/ovule|capsule molle vag|capsule vag/, 'ovule'],
   [/pommade\w* (ophtalm|opht)/, 'pommade ophtalmique'],
   [/gel\w* (ophtalm|opht)/, 'gel ophtalmique'],
@@ -100,9 +100,9 @@ const FAMILIES: Array<[RegExp, string, Route[]?]> = [
   [/emulsion.*(perf|inj)|(perf|inj).*emulsion/, 'emulsion injectable'],
   [/susp\w*.*inj|inj.*susp\w*/, 'suspension injectable'],
   [/inj|perf|dialyse|hemo|seringue|stylo|cartouche|carpule|implant|concentre/, 'solution injectable/perfusion'],
-  [/\b(com\w*|copr\w*|comprim\w*)\b/, 'comprime', ['oral', 'vaginal', 'multiple', 'unknown']],
+  [/\b(cp|com\w*|copr\w*|comprim\w*)\b/, 'comprime', ['oral', 'vaginal', 'multiple', 'unknown']],
   [/dragee|\bdrg\b/, 'dragee'],
-  [/capsule molle|capsule\w*(?! dure)/, 'capsule', ['oral', 'multiple', 'unknown']],
+  [/capsule molle|capsule\w*(?! dure)|\bcaps\b/, 'capsule', ['oral', 'multiple', 'unknown']],
   [/gelule\w*|gellule\w*|gelulle|\bgles?\b|capsule dure|microgranule\w* .*gelule|gastro ?resist\w* .*gles/, 'gelule', ['oral', 'multiple', 'unknown']],
   [/sirop/, 'sirop'],
   [/(poudre|pdre|granule\w*|microgranule\w*|micro granule\w*|lait).*(buv|orale|or|sachet|susp|sol|enfant|nourrisson)|(sachet|poudre|pdre|granule\w*)/, 'poudre/granule oral', ['oral', 'multiple', 'unknown']],
@@ -113,7 +113,7 @@ const FAMILIES: Array<[RegExp, string, Route[]?]> = [
   [/\bgel\b/, 'gel'],
   [/lotion|sol\w* derm|derm\w*|cutan\w*|appl\w*|\bapp\b|locale|externe|emulsion|bain|bouche|collutoire|gingival\w*|usage externe/, 'solution/lotion locale', ['dermal', 'unknown']],
   [/shampo/, 'shampooing'],
-  [/patch/, 'patch'],
+  [/patch|transdermi/, 'patch'],
   [/mousse/, 'mousse'],
   [/vernis/, 'vernis'],
   [/nasal|nas\b|pulv/, 'spray/solution nasale'],
@@ -173,4 +173,9 @@ export function releaseLabel(key: string): string {
     .split('+')
     .map((f) => FLAG_LABEL[f] ?? f)
     .join(' + ');
+}
+
+/** Forme comparable : normalisée, pluriels courants ramenés au singulier (COMPRIMES = COMPRIME). */
+export function canonForm(f: string | undefined | null): string {
+  return norm(f).replace(/\b(comprime|gelule|capsule|dragee|sachet|suppositoire|ovule|granule|ampoule|flacon|implant)s\b/g, '$1');
 }

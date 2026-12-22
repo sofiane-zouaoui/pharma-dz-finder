@@ -1,0 +1,41 @@
+{
+  "id": "EXEMPLE-A-REMPLACER",
+  "match": {
+    "dci": [
+      "DCI exacte"
+    ],
+    "strength": "dosage exact",
+    "form": "forme exacte",
+    "route": "voie exacte",
+    "release": "type de libération"
+  },
+  "content": {
+    "fr": {
+      "type": "",
+      "uses": [],
+      "how_to_take": "",
+      "timing": "",
+      "with_food": "",
+      "precautions": [],
+      "side_effects": []
+    },
+    "ar": {
+      "type": "",
+      "uses": [],
+      "how_to_take": "",
+      "timing": "",
+      "with_food": "",
+      "precautions": [],
+      "side_effects": []
+    }
+  },
+  "provenance": {
+    "source_name": "",
+    "source_url": "",
+    "document_type": "RCP / notice officielle",
+    "source_version": "",
+    "checked_at": "AAAA-MM-JJ",
+    "notes": ""
+  },
+  "status": "needs_review"
+}

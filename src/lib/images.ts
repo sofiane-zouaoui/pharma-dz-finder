@@ -1,15 +1,17 @@
 import type { Med } from './types';
 import { norm } from './normalize';
-import { canonDosage } from './dosage';
+import { canonDosage, primaryDose } from './dosage';
+import { canonForm } from './forms';
 
 /**
  * IMAGES PRODUIT À CORRESPONDANCE STRICTE.
- * Une photo n'est affichée que si l'entrée de public/data/images.json désigne CE produit (id de nomenclature) ET si la fiche
- * « verifiedFor » (marque, dosage, forme relevés sur la boîte photographiée) coïncide avec la nomenclature. Sinon : « Photo non disponible ».
- * Jamais d'image d'un autre dosage, d'une autre forme ou d'un autre médicament de même DCI.
+ * RÈGLE : nom commercial + forme pharmaceutique + dosage — et RIEN d'autre (ni DCI, ni conditionnement, ni laboratoire).
+ * Une photo n'est affichée que si « verifiedFor » (marque, forme, dosage relevés sur la boîte photographiée) coïncide avec la fiche.
+ * `medId` est facultatif ; s'il est présent il doit aussi coïncider. Jamais de photo générique partagée entre produits différents.
+ * Sinon : « Photo non disponible ».
  */
 export interface ImageEntry {
-  medId: string;
+  medId?: string; // facultatif : restreint la photo à une entrée précise
   src: string; // chemin relatif à la base (ex. "images/xxx.webp") ou URL https
   alt?: string;
   verifiedFor: { brand: string; dosage: string; form: string };
@@ -25,11 +27,11 @@ export interface ImageStore {
 export function matchImage(store: ImageStore | null, med: Med): ImageEntry | null {
   if (!store) return null;
   for (const e of store.entries) {
-    if (e.medId !== med.i) continue;
+    if (e.medId && e.medId !== med.i) continue;
     const v = e.verifiedFor;
     if (norm(v.brand) !== med.nb) continue;
-    if (canonDosage(v.dosage) !== med.dose) continue;
-    if (norm(v.form) !== med.nf) continue;
+    if (canonDosage(primaryDose(v.dosage)) !== med.dose) continue;
+    if (canonForm(v.form) !== canonForm(med.f)) continue;
     if (!/^(images\/|https:\/\/)/.test(e.src)) continue;
     return e;
   }

@@ -36,7 +36,7 @@ export function MedRow({
           <span className="font-semibold">{med.b}</span>
           {med.g && <span className="text-accent">{med.g}</span>}
           {med.t && <span className="rounded-full border border-line px-1.5 text-[10px] text-mute">{TYPE_LABEL[med.t] ?? med.t}</span>}
-          {!med.r && <span className="rounded-full border border-warn/40 px-1.5 text-[10px] text-warn">Hôpital</span>}
+          {med.h === 1 && !med.r && <span className="rounded-full border border-warn/40 px-1.5 text-[10px] text-warn">Hôpital</span>}
           {extra}
         </div>
         <div className="truncate text-sm text-mute">

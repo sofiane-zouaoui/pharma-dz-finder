@@ -6,6 +6,7 @@ import { SearchBox } from './components/SearchBox';
 import { Fiche } from './components/Fiche';
 import { ScannerView } from './components/Scanner';
 import { useScanner } from './hooks/useScanner';
+import { LangProvider, LangToggle, useT } from './i18n';
 
 type Route = { name: 'home' } | { name: 'med'; id: string } | { name: 'scan' };
 
@@ -35,7 +36,8 @@ function useRoute(): Route {
   return r;
 }
 
-export default function App() {
+function Shell() {
+  const t = useT();
   const route = useRoute();
   const [index, setIndex] = useState<Index | null>(null);
   const [clinical, setClinical] = useState<ClinicalStore | null>(null);
@@ -46,8 +48,11 @@ export default function App() {
 
   useEffect(() => {
     loadIndex().then(setIndex).catch((e) => setError(e instanceof Error ? e.message : String(e)));
-    loadClinical().then(setClinical);
   }, []);
+
+  useEffect(() => {
+    if (route.name !== 'home' && !clinical) loadClinical().then(setClinical);
+  }, [route.name, clinical]);
 
   const pickFiles = useCallback(() => fileRef.current?.click(), []);
   const onFiles = useCallback(
@@ -72,7 +77,7 @@ export default function App() {
     return () => window.removeEventListener('paste', onPaste);
   }, [onFiles]);
 
-  const med = route.name === 'med' && index ? index.byId.get(route.id) : undefined;
+  const med = route.name === 'med' && index ? (index.byId.get(route.id) ?? index.byId.get(index.legacy.get(route.id) ?? '')) : undefined;
   const home = route.name === 'home';
 
   return (
@@ -102,10 +107,14 @@ export default function App() {
         </header>
       )}
 
+      <div className="absolute end-3 top-3 z-20" style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}>
+        <LangToggle />
+      </div>
+
       <main className={home ? 'mx-auto flex min-h-dvh max-w-2xl flex-col px-4' : 'mx-auto max-w-3xl px-4 py-6'}>
         {error && (
           <p className="mt-6 rounded-xl border border-bad/40 bg-bad/5 px-4 py-3 text-sm text-bad">
-            Impossible de charger la nomenclature : {error}
+            {t('Impossible de charger le catalogue', 'تعذّر تحميل الدليل')} : {error}
           </p>
         )}
 
@@ -124,7 +133,7 @@ export default function App() {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10" />
                   </svg>
-                  Scanner Capture
+                  {t('Scanner Capture', 'مسح لقطة الشاشة')}
                 </button>
               </div>
             </SearchBox>
@@ -134,26 +143,33 @@ export default function App() {
         {route.name === 'med' && index && (med ? (
           <Fiche key={med.i} med={med} index={index} clinical={clinical} onOpen={go.med} />
         ) : (
-          <p className="py-16 text-center text-mute">Fiche introuvable dans la nomenclature chargée.</p>
+          <p className="py-16 text-center text-mute">{t('Fiche introuvable dans le catalogue chargé.', 'البطاقة غير موجودة في الدليل المحمَّل.')}</p>
         ))}
 
         {route.name === 'scan' && index && (
           <ScannerView index={index} clinical={clinical} sc={sc} onPick={pickFiles} onOpen={go.med} />
         )}
 
-        {!index && !error && !home && <p className="py-16 text-center text-mute">Chargement de la nomenclature…</p>}
+        {!index && !error && !home && <p className="py-16 text-center text-mute">{t('Chargement du catalogue…', 'جارٍ تحميل الدليل…')}</p>}
 
         <footer className={home ? 'mt-auto pb-6 pt-10 text-center' : 'pb-10 pt-12 text-center'}>
           <p className="text-xs text-mute">
-            {index?.meta ? `${index.meta.editionStatement} · ${index.meta.counts?.medications ?? index.meds.length} produits` : 'Nomenclature Nationale — Algérie'}
+            {index?.meta ? `${index.meta.editionStatement} · ${index.all.length} ${t('entrées', 'مدخل')}` : t('Catalogue algérien', 'الدليل الجزائري')}
           </p>
           <p className="mx-auto mt-1 max-w-md text-[11px] leading-snug text-mute/70">
-            Outil de référence personnel, non officiel. L’inscription à la nomenclature n’implique pas la disponibilité en officine. Ne remplace pas le RCP ni
-            le jugement du pharmacien.
+            {t('Outil de référence personnel, non officiel. Un enregistrement au catalogue n’implique pas la disponibilité en officine. Ne remplace ni le RCP ni le jugement du pharmacien.', 'أداة مرجعية شخصية وغير رسمية. التسجيل في الدليل لا يعني توفر الدواء في الصيدلية. لا تغني عن الملخص الرسمي ولا عن تقدير الصيدلي.')}
           </p>
         </footer>
       </main>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LangProvider>
+      <Shell />
+    </LangProvider>
   );
 }
 

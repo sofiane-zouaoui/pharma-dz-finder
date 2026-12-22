@@ -3,6 +3,9 @@ import type { Index } from '../lib/data';
 import type { Med } from '../lib/types';
 import { fuzzySearch, search } from '../lib/search';
 import { MedRow } from './MedRow';
+import { useT } from '../i18n';
+import { ExternalCandidates } from './ExternalCandidates';
+import { baseKey } from '../lib/substance';
 
 interface Props {
   index: Index | null;
@@ -15,6 +18,7 @@ interface Props {
 }
 
 export function SearchBox({ index, onPick, autoFocus, large, placeholder, clearOnPick, children }: Props) {
+  const t = useT();
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(true);
   const [active, setActive] = useState(0);
@@ -102,7 +106,7 @@ export function SearchBox({ index, onPick, autoFocus, large, placeholder, clearO
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKey}
-          placeholder={index ? (placeholder ?? 'Nom, DCI, dosage, forme, laboratoire…') : 'Chargement de la nomenclature…'}
+          placeholder={index ? (placeholder ?? t('Nom, DCI, dosage, forme, laboratoire…', 'الاسم، DCI، الجرعة، الشكل، المخبر…')) : t('Chargement du catalogue…', 'جارٍ تحميل الدليل…')}
           className={[
             'w-full rounded-2xl border border-line bg-surface text-ink placeholder:text-mute/70 focus:border-accent/70',
             large ? 'py-4 pl-14 pr-12 text-lg' : 'py-2.5 pl-11 pr-10 text-base',
@@ -111,7 +115,7 @@ export function SearchBox({ index, onPick, autoFocus, large, placeholder, clearO
         {q && (
           <button
             type="button"
-            aria-label="Effacer"
+            aria-label={t('Effacer', 'مسح')}
             onClick={() => {
               setQ('');
               inputRef.current?.focus();
@@ -131,9 +135,9 @@ export function SearchBox({ index, onPick, autoFocus, large, placeholder, clearO
             <>
               <div className="flex items-center justify-between border-b border-line px-4 py-1.5 text-xs text-mute">
                 <span>
-                  {isApprox ? 'Résultats approchants' : `${hits.length >= 60 ? '60 premiers résultats' : `${hits.length} résultat${hits.length > 1 ? 's' : ''}`}`}
+                  {isApprox ? t('Résultats approchants', 'نتائج تقريبية') : hits.length >= 60 ? t('60 premiers résultats', 'أول 60 نتيجة') : `${hits.length} ${t(hits.length > 1 ? 'résultats' : 'résultat', 'نتيجة')}`}
                 </span>
-                <span className="hidden sm:inline">↑↓ naviguer · Entrée ouvrir · Échap fermer</span>
+                <span className="hidden sm:inline">{t('↑↓ naviguer · Entrée ouvrir · Échap fermer', '↑↓ تنقل · Enter فتح · Esc إغلاق')}</span>
               </div>
               <ul id={listId} role="listbox" className="max-h-[56vh] divide-y divide-line overflow-y-auto overscroll-contain">
                 {hits.map((h, i) => (
@@ -144,9 +148,12 @@ export function SearchBox({ index, onPick, autoFocus, large, placeholder, clearO
               </ul>
             </>
           ) : (
-            <p className="px-4 py-4 text-sm text-mute">
-              Aucun résultat dans la nomenclature pour « {q.trim()} ». Aucune correspondance n’est inventée.
-            </p>
+            <div className="space-y-2 px-4 py-4 text-sm text-mute">
+              <p>
+                {t('Aucun résultat dans le catalogue pour', 'لا توجد نتيجة في الدليل عن')} « {q.trim()} ». {t('Aucune correspondance n’est inventée.', 'لا يتم اختلاق أي مطابقة.')}
+              </p>
+              <ExternalCandidates query={baseKey(q) || q.trim()} />
+            </div>
           )}
         </div>
       )}

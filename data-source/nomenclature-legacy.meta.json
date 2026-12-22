@@ -1,0 +1,17 @@
+{
+  "source": "Nomenclature Nationale des Produits Pharmaceutiques à usage de la médecine humaine (Algérie)",
+  "sourceUrl": "https://allaouayoucef.github.io/dz-pharma-nomenclature/",
+  "edition": "juin 2026",
+  "editionDate": "2026-06-30",
+  "editionStatement": "Version juin 2026, données arrêtées au 30 juin 2026.",
+  "sourceChecksumSha256": "0b6f1cc8afcc512d555815ea695d4fb720cd29787e4eb5216c58dd12724ebddf",
+  "publisher": "Ministere de l'Industrie Pharmaceutique - Direction de la Pharmaco-economie, des Activites Pharmaceutiques et de la Regulation",
+  "counts": {
+    "medications": 5381,
+    "dci": 1375,
+    "laboratories": 518,
+    "forms": 671,
+    "countries": 49
+  },
+  "importedAt": "2026-11-29T22:05:48.944Z"
+}

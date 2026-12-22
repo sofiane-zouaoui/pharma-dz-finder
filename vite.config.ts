@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// GitHub Pages sert le dépôt sous /<nom-du-dépôt>/ ; surcharge possible : VITE_BASE=/ npm run build
+// Racine « / » par défaut (Cloudflare, Netlify). Pour GitHub Pages : VITE_BASE=/pharma-dz-finder/ (déjà défini dans le workflow).
 const base = process.env.VITE_BASE ?? '/';
 
 export default defineConfig({
@@ -65,5 +65,5 @@ export default defineConfig({
     }),
   ],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  test: { include: ['src/**/*.test.{ts,tsx}'], testTimeout: 60_000 },
+  test: { include: ['src/**/*.test.{ts,tsx}', 'worker/**/*.test.ts'], testTimeout: 60_000 },
 });
