@@ -1,0 +1,22 @@
+name: Références BDPM candidates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 2 * *' # le 2 de chaque mois
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run bdpm:candidates # télécharge CIS_bdpm.txt + CIS_COMPO_bdpm.txt ; lire les statistiques dans ce journal
+      - name: Commit si changement
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/bdpm-candidates.json
+          git diff --cached --quiet || (git commit -m "data: références BDPM candidates" && git push)
