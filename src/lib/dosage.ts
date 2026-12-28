@@ -11,10 +11,14 @@ function canonPart(part: string): string {
   return p.replace(/\biu\b/g, 'ui').replace(/(\d)iu$/, '$1ui').replace(/u\.i\.?/g, 'ui');
 }
 
+/** Dénominateur « par contenant » (1G/FL. DE PDRE., 500MG/AMP, 1G/SACHET) : l'unité de présentation, pas un second principe actif. */
+export const CONTAINER_DENOM = /^\d*\s*(fl|flacon|amp|ampoule|sachet|dose|cp|comprime|gelule|seringue|stylo|cartouche|unite|bouteille)\b/i;
+
 export function canonDosage(g: string | undefined | null): string {
   if (!g) return '';
-  return g
-    .split('/')
+  const parts = g.split('/');
+  if (parts.length >= 2 && CONTAINER_DENOM.test(parts[parts.length - 1].trim())) parts.pop();
+  return parts
     .map(canonPart)
     .filter(Boolean)
     .join('/');

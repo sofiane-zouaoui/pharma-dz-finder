@@ -1,5 +1,6 @@
 import type { Med, Route } from './types';
 import { baseKey } from './substance';
+import { CONTAINER_DENOM } from './dosage';
 import { classifyForm } from './forms';
 import { norm } from './normalize';
 
@@ -63,6 +64,7 @@ export function parseAmount(dosage: string, ref = ''): Amount | null {
 export function parseAlgerianDose(g: string | undefined): Amount[] | null {
   if (!g) return null;
   const parts = g.split('/').map((p) => p.trim());
+  if (parts.length >= 2 && CONTAINER_DENOM.test(parts[parts.length - 1])) parts.pop();
   const last = parts[parts.length - 1];
   const vol = /^(\d+(?:[.,]\d+)?)?\s*(ml|l)$/i.exec(last);
   if (vol && parts.length >= 2) {
@@ -86,7 +88,7 @@ export function parseAlgerianDose(g: string | undefined): Amount[] | null {
 }
 
 const same = (a: Amount, b: Amount) => a.unit === b.unit && a.perMl === b.perMl && Math.abs(a.v - b.v) <= 1e-3 * Math.max(a.v, b.v, 1e-9);
-function sameMultiset(a: Amount[], b: Amount[]): boolean {
+export function sameMultiset(a: Amount[], b: Amount[]): boolean {
   if (a.length !== b.length) return false;
   const rest = [...b];
   for (const x of a) {
@@ -96,7 +98,7 @@ function sameMultiset(a: Amount[], b: Amount[]): boolean {
   }
   return true;
 }
-const fmt = (a: Amount[] | null) => (a ? a.map((x) => `${+x.v.toFixed(4)} ${x.unit}${x.perMl ? '/ml' : ''}`).join(' + ') : 'non lisible');
+export const fmt = (a: Amount[] | null) => (a ? a.map((x) => `${+x.v.toFixed(4)} ${x.unit}${x.perMl ? '/ml' : ''}`).join(' + ') : 'non lisible');
 
 const ROUTE_MAP: Array<[RegExp, Route]> = [
   [/ophtalm/, 'ophthalmic'], [/auricul/, 'otic'], [/nasal/, 'nasal'], [/inhal|respiratoire|nebulis/, 'inhalation'],
@@ -174,7 +176,7 @@ export interface Rejected {
 export const candidateKey = (m: Pick<Med, 'k' | 'dose' | 'route' | 'family' | 'release'>) => `${m.k}|${m.dose}|${m.route}|${m.family}|${m.release}`;
 
 const FAMILY_GROUPS: string[][] = [['sirop', 'solution buvable']];
-const sameGroup = (a: string, b: string) => a === b || FAMILY_GROUPS.some((g) => g.includes(a) && g.includes(b));
+export const sameGroup = (a: string, b: string) => a === b || FAMILY_GROUPS.some((g) => g.includes(a) && g.includes(b));
 
 export function indexProducts(products: BdpmProduct[]): Map<string, BdpmProduct[]> {
   const idx = new Map<string, BdpmProduct[]>();

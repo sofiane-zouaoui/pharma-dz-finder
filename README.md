@@ -15,11 +15,14 @@ produits de même DCI classés avec prudence, et **Scanner Capture** (OCR local 
   et seulement si `VITE_API_BASE` est défini au build.
 - **Langues** : français (LTR) / arabe (RTL), noms commerciaux, DCI et dosages jamais traduits.
 
+## Enrichissement clinique automatique
+Un moteur hors navigateur (`enrichment/`, commandes `npm run enrich…`, workflow Actions) cherche des documents officiels pour chaque identité pharmaceutique, extrait les rubriques, rédige FR/AR sous garde-fous, et publie des fiches par fragments (`public/data/clinical/`). **Aucune fiche n'est validée par un humain tant que vous ne l'avez pas verrouillée.** Voir `docs/ENRICHMENT.md` et le pilote `enrichment/pilot/REPORT.md`.
+
 ## Développement
 ```bash
 npm install            # copie aussi le moteur OCR local dans public/ocr
 npm run dev
-npm test               # 79 tests (catalogue, recherche, fiches FR/AR, statuts, photos, OCR, worker)
+npm test               # 114 tests (catalogue, recherche, fiches FR/AR, statuts, photos, OCR, worker)
 npm run build && npm run preview
 ```
 Déploiement : Cloudflare (dépôt privé) — `VITE_BASE=/` (défaut). GitHub Pages : `VITE_BASE=/pharma-dz-finder/` (workflow `deploy.yml`).

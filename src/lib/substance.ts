@@ -5,7 +5,7 @@ const SALT = new Set([
   'chlorhydrate', 'dichlorhydrate', 'hydrochlorure', 'chlorure', 'sulfate', 'sulphate', 'besilate', 'maleate', 'fumarate',
   'tartrate', 'citrate', 'acetate', 'succinate', 'mesilate', 'phosphate', 'nitrate', 'bromhydrate', 'bromure', 'sodique',
   'sodium', 'calcique', 'calcium', 'potassique', 'potassium', 'magnesium', 'trihydrate', 'monohydrate', 'dihydrate',
-  'hemihydrate', 'anhydre', 'hydrate', 'de', 'd', 'du', 'la', 'le', 'en', 'et', 'exprime', 'base',
+  'hemihydrate', 'anhydre', 'hydrate', 'tert', 'ter', 'butylamine', 'erbumine', 'tromethamine', 'trometamol', 'de', 'd', 'du', 'la', 'le', 'en', 'et', 'exprime', 'base',
 ]);
 const SYN: Record<string, string> = { alfa: 'alpha', sulphate: 'sulfate' };
 

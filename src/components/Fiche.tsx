@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { displayStatus, resolveClinical, type ClinicalEntry, type ClinicalStore, type ClinicalText, type DisplayStatus, type Resolution } from '../lib/clinical';
 import { useLang, useT } from '../i18n';
 import { baseKey } from '../lib/substance';
+import { loadEnriched, type RecordV2 } from '../lib/enriched';
+import type { SectionKey, SectionOut } from '../../enrichment/src/types';
 import { ExternalCandidates } from './ExternalCandidates';
 import { candidatesGeneratedAt, candidatesOf, loadCandidates, type CandidateRow } from '../lib/candidates';
 import { ROUTE_LABEL, releaseLabel } from '../lib/forms';
@@ -244,6 +246,149 @@ function Unverified({ med, res }: { med: Med; res: Resolution }) {
   );
 }
 
+const ENRICHED_SECTIONS: Array<{ key: SectionKey; fr: string; ar: string; tone?: 'warn' }> = [
+  { key: 'type', fr: 'Type de médicament et classe', ar: 'نوع الدواء وصنفه' },
+  { key: 'indications', fr: 'À quoi sert ?', ar: 'ما فائدته؟' },
+  { key: 'timing', fr: 'Quand et comment le prendre ? (posologie, fréquence, durée)', ar: 'متى وكيف يؤخذ؟ (الجرعة، التكرار، المدة)' },
+  { key: 'meals', fr: 'Par rapport aux repas ?', ar: 'العلاقة بالوجبات؟' },
+  { key: 'how', fr: 'Mode d’administration', ar: 'طريقة الاستعمال' },
+  { key: 'contraindications', fr: 'Contre-indications', ar: 'موانع الاستعمال', tone: 'warn' },
+  { key: 'interactions', fr: 'Interactions importantes', ar: 'التداخلات الدوائية المهمة', tone: 'warn' },
+  { key: 'precautions', fr: 'Avertissements et précautions', ar: 'تحذيرات واحتياطات', tone: 'warn' },
+  { key: 'sideEffects', fr: 'Effets indésirables importants', ar: 'الآثار الجانبية المهمة' },
+];
+
+function EnrichedSection({ sec, title }: { sec: SectionOut | undefined; title: (typeof ENRICHED_SECTIONS)[number] }) {
+  const { lang } = useLang();
+  const t = useT();
+  const st = (sec?.status ?? 'unavailable') as DisplayStatus;
+  const empty = !sec || sec.status === 'unavailable' || (!sec.fr?.length && !sec.ar?.length);
+  const fr = (
+    <div lang="fr" dir="ltr">
+      <Body value={sec?.fr} none={sec?.note ?? NONE_FR} />
+    </div>
+  );
+  const ar = (
+    <div lang="ar" dir="rtl">
+      <BodyAr value={sec?.ar} />
+    </div>
+  );
+  return (
+    <div className="rounded-2xl border border-line bg-surface px-4 py-3">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h3 className={`text-sm font-semibold ${title.tone === 'warn' ? 'text-warn' : ''}`}>{t(title.fr, title.ar)}</h3>
+        <div className="flex flex-wrap items-center gap-2">
+          {!empty && sec && (
+            <span className={`rounded-full border px-2 py-0.5 text-[11px] ${sec.level === 'product' ? 'border-accent/40 text-accent' : 'border-warn/40 text-warn'}`}>
+              {sec.level === 'product'
+                ? t('Propre au produit (référence compatible)', 'خاص بهذا المنتج (مرجع متوافق)')
+                : t('Information sur la substance — pas propre à ce produit', 'معلومة عامة عن المادة الفعالة — ليست خاصة بهذا المنتج')}
+            </span>
+          )}
+          <StatusBadge status={st} />
+        </div>
+      </div>
+      {empty ? (
+        <p className="text-sm text-mute">
+          {lang === 'ar' ? (sec?.noteAr ?? NONE_AR) : (sec?.note ?? NONE_FR)}
+          {lang !== 'ar' && <span className="ar block text-sm">{sec?.noteAr ?? NONE_AR}</span>}
+        </p>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">{lang === 'ar' ? <>{ar}{fr}</> : <>{fr}{ar}</>}</div>
+      )}
+      {!empty && sec?.note && (
+        <p className="mt-2 text-xs text-warn">ⓘ {lang === 'ar' ? (sec.noteAr ?? sec.note) : sec.note}</p>
+      )}
+      {sec?.conflicts?.length ? (
+        <div className="mt-2 rounded-xl border border-warn/40 bg-warn/5 px-3 py-2 text-xs text-warn">
+          <div className="font-semibold">{t('Sources en désaccord — vérifier avant usage', 'تضارب بين المصادر — يجب التحقق قبل الاستعمال')}</div>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            {sec.conflicts.map((c, i) => (
+              <li key={i}>
+                {c.text} <span className="text-mute">({c.ref})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {!empty && sec && sec.sources.length > 0 && (
+        <p className="mt-2 text-[11px] text-mute">
+          {t('Source', 'المصدر')} :{' '}
+          {sec.sources.map((x, i) => (
+            <span key={x.url + x.ref}>
+              {i > 0 && ' · '}
+              <a className="text-accent underline" href={x.url} target="_blank" rel="noreferrer noopener">
+                {x.ref}
+              </a>
+            </span>
+          ))}
+          {sec.origin === 'llm' && <span> — {t('reformulé et traduit, chiffres et unités contrôlés', 'أُعيدت صياغته وترجمته مع مراقبة الأرقام والوحدات')}</span>}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function EnrichedCards({ rec }: { rec: RecordV2 }) {
+  const t = useT();
+  return (
+    <section className="space-y-3" aria-label={t('Informations cliniques enrichies', 'المعلومات السريرية')}>
+      <div className="rounded-2xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
+        <div className="mb-1 flex flex-wrap items-center gap-2">
+          <StatusBadge status={rec.status as DisplayStatus} />
+          <span className="text-xs text-mute">{t('Mise à jour', 'آخر تحديث')} : {fmtDate(rec.checkedAt)}</span>
+        </div>
+        <p className="text-mute">
+          {rec.locked
+            ? t('Fiche validée par un humain.', 'بطاقة تمت مراجعتها والموافقة عليها من مختص.')
+            : t(
+                'Fiche générée automatiquement à partir de documents officiels, puis contrôlée par des règles automatiques. Elle n’a pas été validée par un pharmacien. Chaque rubrique indique son statut et sa source.',
+                'بطاقة مولَّدة آليا من وثائق رسمية ثم فُحصت بقواعد آلية. لم يراجعها صيدلي بعد. كل فقرة تبيّن حالتها ومصدرها.',
+              )}
+        </p>
+        <p className="mt-1 text-xs text-warn">
+          {t(
+            'Les sources étrangères décrivent un produit de référence ou la substance active : ce n’est pas la notice du produit algérien.',
+            'المصادر الأجنبية تخص منتجا مرجعيا أو المادة الفعالة، وليست نشرة المنتج الجزائري نفسه.',
+          )}
+        </p>
+        {rec.humanReview.needed && !rec.locked && rec.humanReview.reasons.length > 0 && (
+          <details className="mt-1 text-xs text-mute">
+            <summary className="cursor-pointer">{t('Points à valider par un humain', 'نقاط تحتاج مراجعة بشرية')} ({rec.humanReview.reasons.length})</summary>
+            <ul className="mt-1 list-disc space-y-0.5 pl-5">
+              {rec.humanReview.reasons.slice(0, 8).map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+      {ENRICHED_SECTIONS.map((s) => (
+        <EnrichedSection key={s.key} sec={rec.sections[s.key]} title={s} />
+      ))}
+      <div className="rounded-2xl border border-line bg-surface px-4 py-3 text-xs text-mute">
+        <h3 className="mb-1 text-sm font-semibold text-ink">{t('Documents consultés', 'الوثائق المعتمدة')}</h3>
+        <ul className="space-y-1">
+          {rec.sources.map((s) => (
+            <li key={s.docId}>
+              <a className="text-accent underline" href={s.url} target="_blank" rel="noreferrer noopener">
+                {s.title}
+              </a>{' '}
+              — {s.source.toUpperCase()} · {s.kind.toUpperCase()} · {t('consulté le', 'بتاريخ')} {fmtDate(s.retrievedAt)} ·{' '}
+              {s.level === 'compatible' || s.level === 'exact'
+                ? t('composition, dosage, forme, voie et libération concordent', 'التركيب والجرعة والشكل والطريق والتحرر متطابقة')
+                : s.level === 'close'
+                  ? t('forme proche', 'شكل قريب')
+                  : t('même substance seulement', 'نفس المادة الفعالة فقط')}
+              {s.differences.length > 0 && <span className="text-warn"> ⚠ {s.differences.join(' ; ')}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Fiche({
   med,
   index,
@@ -260,6 +405,17 @@ export function Fiche({
   const t = useT();
   const res = resolveClinical(clinical, med);
   const entry = res.entry;
+  // fiche enrichie automatiquement (fragment chargé à l'ouverture ; aucune recherche documentaire dans le navigateur)
+  const [rec, setRec] = useState<RecordV2 | null>(null);
+  useEffect(() => {
+    let alive = true;
+    setRec(null);
+    if (!entry) loadEnriched(med).then((r) => alive && setRec(r));
+    return () => {
+      alive = false;
+    };
+  }, [med, !!entry]); // eslint-disable-line react-hooks/exhaustive-deps
+  const usable = !!rec && Object.values(rec.sections).some((x) => x && x.status !== 'unavailable');
   const merged = index.dups.get(med.i) ?? [];
   const dciQ = encodeURIComponent(med.d.split('/')[0].trim());
   const dailyQ = encodeURIComponent(med.d.split('/')[0].split(' ')[0].toLowerCase());
@@ -323,7 +479,13 @@ export function Fiche({
         </dl>
       </header>
 
-      {entry ? <ClinicalCards entry={entry} differences={res.differences} status={displayStatus(res, false)} /> : <Unverified med={med} res={res} />}
+      {entry ? (
+        <ClinicalCards entry={entry} differences={res.differences} status={displayStatus(res, false)} />
+      ) : usable ? (
+        <EnrichedCards rec={rec!} />
+      ) : (
+        <Unverified med={med} res={res} />
+      )}
 
       {merged.length > 0 && (
         <p className="rounded-2xl border border-line bg-surface px-4 py-2 text-xs text-mute">

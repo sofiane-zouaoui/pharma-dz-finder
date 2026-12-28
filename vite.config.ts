@@ -34,11 +34,17 @@ export default defineConfig({
       workbox: {
         // Nomenclature (≈1,6 Mo) + application : disponibles hors-ligne dès la première visite.
         globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest}'],
-        globIgnores: ['ocr/**'],
+        globIgnores: ['ocr/**', 'data/clinical/**'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            // Fiches enrichies : un fragment par ouverture de fiche, mis en cache à la demande (jamais tout le contenu clinique au démarrage).
+            urlPattern: ({ url }) => url.pathname.startsWith(`${base}data/clinical/`),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'pharmadz-clinical', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 140 } },
+          },
           {
             // Photos produit (locales ou https) : chargées à la demande puis mises en cache.
             urlPattern: ({ request, url }) => request.destination === 'image' && !url.pathname.startsWith(`${base}icons/`),
@@ -65,5 +71,5 @@ export default defineConfig({
     }),
   ],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  test: { include: ['src/**/*.test.{ts,tsx}', 'worker/**/*.test.ts'], testTimeout: 60_000 },
+  test: { include: ['src/**/*.test.{ts,tsx}', 'worker/**/*.test.ts', 'enrichment/**/*.test.ts'], testTimeout: 60_000 },
 });

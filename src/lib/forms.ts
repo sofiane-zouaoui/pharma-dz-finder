@@ -79,7 +79,7 @@ function detectRoute(input: string): Route {
 function detectRelease(n: string): string {
   const f = new Set<string>();
   if (/prolong\w*|retard\w*|\blp\b|\blib\w*\.? ?pro\b|\bpro\b/.test(n)) f.add('LP');
-  if (/modifi\w*|double liberation|bicouche/.test(n)) f.add('LM');
+  if (/modifi\w*|double liberation|bicouche|\blib\w*\.? ?mod\b|\blib mod\b/.test(n)) f.add('LM');
   if (/gast\w*\s?resist\w*|gastrorsist\w*|gastroresist\w*|enteri\w*/.test(n)) f.add('GR');
   if (/orodispers\w*/.test(n)) f.add('OD');
   else if (/dispers\w*/.test(n)) f.add('DISP');

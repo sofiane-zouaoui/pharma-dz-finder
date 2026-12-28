@@ -14,7 +14,13 @@
     "test": "vitest run",
     "data:import": "tsx scripts/import-catalogue.ts",
     "bdpm:candidates": "tsx scripts/build-bdpm-candidates.ts",
-    "clinical:validate": "node scripts/validate-clinical.mjs && node scripts/validate-images.mjs"
+    "clinical:validate": "node scripts/validate-clinical.mjs && node scripts/validate-images.mjs",
+    "enrich": "tsx enrichment/src/cli.ts",
+    "enrich:init": "tsx enrichment/src/cli.ts init",
+    "enrich:pilot": "tsx enrichment/src/cli.ts run --pilot",
+    "enrich:run": "tsx enrichment/src/cli.ts run",
+    "enrich:status": "tsx enrichment/src/cli.ts status",
+    "enrich:build": "tsx enrichment/src/cli.ts build"
   },
   "dependencies": {
     "@tesseract.js-data/ara": "^1.0.0",
@@ -30,6 +36,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "pdfjs-dist": "^6.5.438",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
