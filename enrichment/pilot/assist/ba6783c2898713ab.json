@@ -1,0 +1,100 @@
+{
+ "sections": {
+  "type": {
+   "fr": [
+    "Enzyme à visée anti-inflammatoire (alpha-amylase)."
+   ],
+   "ar": [
+    "إنزيم ذو تأثير مضاد للالتهاب (ألفا أميلاز)."
+   ]
+  },
+  "indications": {
+   "fr": [
+    "Traitement d'appoint des états congestifs de l'oropharynx.",
+    "En présence de signes généraux d'infection bactérienne, une antibiothérapie par voie générale doit être envisagée."
+   ],
+   "ar": [
+    "علاج مساعد لحالات احتقان البلعوم الفموي.",
+    "عند وجود علامات عامة لعدوى بكتيرية يجب التفكير في مضاد حيوي بالطريق الجهازي."
+   ]
+  },
+  "timing": {
+   "fr": [
+    "Adulte : 1 cuillère à soupe (15 ml), 3 fois par jour.",
+    "Enfant de plus de 3 ans (plus de 15 kg) : 2 cuillerées à café (10 ml), 3 fois par jour.",
+    "Nourrisson et enfant de 6 mois à 3 ans (7 kg à 15 kg) : 1 cuillère à café (5 ml), 3 fois par jour.",
+    "Sans amélioration au bout de 5 jours de traitement : avis médical nécessaire."
+   ],
+   "ar": [
+    "البالغ: 1 ملعقة كبيرة (15 مل)، 3 مرات في اليوم.",
+    "الطفل فوق 3 سنوات (أكثر من 15 كغ): 2 ملعقة صغيرة (10 مل)، 3 مرات في اليوم.",
+    "الرضيع والطفل من 6 أشهر إلى 3 سنوات (من 7 كغ إلى 15 كغ): 1 ملعقة صغيرة (5 مل)، 3 مرات في اليوم.",
+    "إن لم يحدث تحسن بعد 5 أيام من العلاج فيلزم استشارة الطبيب."
+   ]
+  },
+  "how": {
+   "fr": [
+    "Voie orale.",
+    "Pour ouvrir le flacon, tourner le bouchon sécurité-enfant en appuyant dessus."
+   ],
+   "ar": [
+    "عن طريق الفم.",
+    "لفتح القارورة يُدار سداد الأمان الخاص بالأطفال مع الضغط عليه."
+   ]
+  },
+  "contraindications": {
+   "fr": [
+    "Hypersensibilité à l'alpha-amylase ou à l'un des excipients, notamment les parabènes."
+   ],
+   "ar": [
+    "فرط الحساسية للألفا أميلاز أو لأحد السواغات، ولا سيما البارابين."
+   ]
+  },
+  "interactions": {
+   "fr": [
+    "Les données disponibles ne laissent pas supposer d'interactions cliniquement significatives."
+   ],
+   "ar": [
+    "لا تدل المعطيات المتوفرة على وجود تداخلات دوائية ذات دلالة سريرية."
+   ]
+  },
+  "precautions": {
+   "fr": [
+    "En cas de fièvre ou de nouveaux symptômes (maux de gorge importants, céphalées, nausées, vomissements), la conduite à tenir doit être réévaluée.",
+    "Ne pas utiliser de façon prolongée sans avis médical.",
+    "Des réactions d'hypersensibilité, y compris anaphylactiques, peuvent survenir dès la première prise et mettre la vie en danger : interrompre immédiatement le médicament et instaurer un traitement médical adapté.",
+    "Contient du saccharose : déconseillé en cas d'intolérance au fructose, de malabsorption du glucose et du galactose ou de déficit en sucrase-isomaltase.",
+    "Contient 3,2 g de saccharose par cuillère à café (5 ml) et 9,6 g par cuillère à soupe (15 ml) : à prendre en compte en cas de régime pauvre en sucre ou de diabète.",
+    "Contient du parahydroxybenzoate de méthyle sodé (E219) et du parahydroxybenzoate de propyle sodé (E217) : réactions allergiques possibles, éventuellement retardées.",
+    "Grossesse : le suivi des grossesses exposées est insuffisant pour exclure tout risque ; par précaution, il est préférable de ne pas utiliser ce médicament pendant la grossesse.",
+    "Allaitement : en l'absence de données sur le passage dans le lait maternel, l'utilisation est à éviter.",
+    "Aucun effet sur l'aptitude à conduire des véhicules et à utiliser des machines n'a été observé."
+   ],
+   "ar": [
+    "عند الحمى أو ظهور أعراض جديدة (ألم حلق شديد، صداع، غثيان، قيء) يجب إعادة تقييم الحالة.",
+    "لا يُستعمل لمدة طويلة دون استشارة طبية.",
+    "قد تحدث تفاعلات فرط حساسية، منها التأقية، منذ الجرعة الأولى وقد تهدد الحياة: يُوقف الدواء فورا ويُبدأ علاج طبي مناسب.",
+    "يحتوي على السكروز: لا يُنصح به عند عدم تحمّل الفركتوز أو سوء امتصاص الغلوكوز والغالاكتوز أو نقص السكراز-إيزومالتاز.",
+    "يحتوي على 3,2 غ من السكروز في الملعقة الصغيرة (5 مل) و9,6 غ في الملعقة الكبيرة (15 مل): يؤخذ في الحسبان عند اتباع نظام غذائي قليل السكر أو عند مرضى السكري.",
+    "يحتوي على بارا-هيدروكسي بنزوات الميثيل الصودية (E219) وبارا-هيدروكسي بنزوات البروبيل الصودية (E217): قد تحدث تفاعلات تحسسية، أحيانا متأخرة.",
+    "الحمل: المتابعة غير كافية لاستبعاد أي خطر؛ لذلك يُفضَّل عدم استعمال هذا الدواء أثناء الحمل.",
+    "الرضاعة: لعدم توفر معطيات حول مروره إلى حليب الأم يُتجنَّب استعماله.",
+    "لم يُلاحظ أي تأثير على القدرة على قيادة المركبات واستعمال الآلات."
+   ]
+  },
+  "sideEffects": {
+   "fr": [
+    "Peau : angio-œdème, urticaire, prurit, éruption cutanée, éruption maculopapuleuse (fréquence indéterminée).",
+    "Système immunitaire : hypersensibilité, réaction anaphylactique, choc anaphylactique (fréquence indéterminée).",
+    "Voies respiratoires : bronchospasme (fréquence indéterminée).",
+    "Digestif : nausées, vomissements (fréquence indéterminée)."
+   ],
+   "ar": [
+    "الجلد: وذمة وعائية، شرى، حكة، طفح جلدي، طفح حطاطي بقعي (التكرار غير محدد).",
+    "الجهاز المناعي: فرط الحساسية، تفاعل تأقي، صدمة تأقية (التكرار غير محدد).",
+    "الجهاز التنفسي: تشنج قصبي (التكرار غير محدد).",
+    "الجهاز الهضمي: غثيان، قيء (التكرار غير محدد)."
+   ]
+  }
+ }
+}

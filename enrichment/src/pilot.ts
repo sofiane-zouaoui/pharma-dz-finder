@@ -1,0 +1,23 @@
+/** Pilote obligatoire : 20 présentations diversifiées du catalogue (identifiants V4). Le motif de chaque choix est documenté. */
+export const PILOT: Array<{ id: string; why: string }> = [
+  { id: 'dz-08822', why: 'TYRA 5 mg (tadalafil) — demandé ; plusieurs dosages existent pour la même DCI (CIALIS 20, CIAFAL 2,5/5/20…)' },
+  { id: 'dz-05251', why: 'MAXILASE sirop 200 U CEIP/ml — demandé ; fiche manuelle de référence existante (comparaison)' },
+  { id: 'dz-05252', why: 'MAXILASE comprimé enrobé 3 000 U CEIP — même marque, autre forme/dosage : ne doit pas hériter du sirop' },
+  { id: 'dz-01650', why: 'CIPRO 500 mg comprimé pelliculé — fiche manuelle de référence existante' },
+  { id: 'dz-01651', why: 'CIPRO 750 mg — même DCI, autre dosage (posologie à ne pas confondre)' },
+  { id: 'dz-01652', why: 'CIPROCINE 250 mg/5 ml pellets pour suspension buvable — même DCI, autre forme (concentration par ml)' },
+  { id: 'dz-08984', why: 'VASTAREL 35 mg libération modifiée — fiche manuelle de référence existante' },
+  { id: 'dz-08983', why: 'VASTAREL 20 mg comprimé — même marque, libération standard (≠ LM)' },
+  { id: 'dz-09511', why: 'ZOLADEX 3,6 mg implant — injectable, fiche manuelle de référence existante' },
+  { id: 'dz-09510', why: 'ZOLADEX 10,8 mg implant — autre dosage, autre RCP (ne doit pas hériter de 3,6 mg)' },
+  { id: 'dz-08817', why: 'TYLENOL sirop 3 % (150 mg/5 ml) — sirop, concentration, DCI à nom américain (acetaminophen)' },
+  { id: 'dz-00983', why: 'BETACROVIS 0,1 % crème (bétaméthasone valérate) — crème, DCI « sous forme de »' },
+  { id: 'dz-01512', why: 'CEFTRIAXONA HIKMA 1 g IV — injectable (poudre + solvant)' },
+  { id: 'dz-00385', why: 'AMOCLAN 500 mg/62,5 mg comprimé — association amoxicilline + acide clavulanique' },
+  { id: 'dz-01152', why: 'BIPRETERAX 4 mg/1,25 mg — association périndopril + indapamide' },
+  { id: 'dz-07601', why: 'RIVOFED sirop — association de 3 principes actifs, documentation probablement limitée' },
+  { id: 'dz-00120', why: 'ADALAT RETARD 20 mg — libération prolongée (≠ forme classique)' },
+  { id: 'dz-01101', why: 'BIOLATAN collyre (latanoprost) — collyre, dosage « 0,005% (OU 50µG/ML) » annoté' },
+  { id: 'dz-02241', why: 'DARTELIN 400 mg LP (pentoxifylline) — documents probablement disponibles à l\'étranger seulement' },
+  { id: 'dz-00608', why: 'APONIL 100 mg (nimésulide) — molécule peu/pas documentée par les sources prioritaires' },
+];
