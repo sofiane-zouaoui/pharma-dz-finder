@@ -1,0 +1,55 @@
+name: Enrichissement clinique (lot)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "pilot = les 20 médicaments du pilote ; batch = un lot du catalogue complet"
+        type: choice
+        options: [pilot, batch]
+        default: pilot
+      limit:
+        description: "Nombre max d'identités traitées dans ce lot (mode batch)"
+        default: '200'
+      retry_errors:
+        description: "Relancer aussi les éléments en erreur"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: enrichissement
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: enrichment/cache
+          key: enrich-cache-${{ github.run_id }}
+          restore-keys: enrich-cache-
+      - run: npm run enrich:init
+      - name: Lot d'enrichissement
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # facultatif : sans clé, extraits français verbatim seulement
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}     # facultatif
+        run: |
+          if [ "${{ inputs.mode }}" = "pilot" ]; then
+            npx tsx enrichment/src/cli.ts run --pilot ${{ inputs.retry_errors && '--retry-errors' || '' }}
+          else
+            npx tsx enrichment/src/cli.ts run --limit "${{ inputs.limit }}" ${{ inputs.retry_errors && '--retry-errors' || '' }}
+          fi
+      - run: npm run enrich:status
+      - run: npx tsx enrichment/src/cli.ts pilot-report
+      - run: npm run enrich:build
+      - name: Enregistrer les fiches, la file et le tableau de suivi
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add enrichment/records enrichment/state/queue.json enrichment/state/report.md enrichment/state/report.json enrichment/state/log.ndjson enrichment/pilot/REPORT.md public/data/clinical
+          git diff --cached --quiet || (git commit -m "data: lot d'enrichissement clinique" && git pull --rebase && git push)
